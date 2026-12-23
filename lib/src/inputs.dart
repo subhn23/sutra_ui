@@ -1,0 +1,685 @@
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import 'tokens.dart';
+
+const _clear = Color(0x00000000);
+
+// ───────────────────────── Text field ─────────────────────────
+
+/// Flat text input: label above, tinted field with a strong bottom border,
+/// a 2 px outline on focus or error.
+class SuTextField extends StatefulWidget {
+  const SuTextField({
+    super.key,
+    this.controller,
+    this.label,
+    this.hint,
+    this.helper,
+    this.errorText,
+    this.obscure = false,
+    this.enabled = true,
+    this.autofocus = false,
+    this.onChanged,
+    this.onSubmitted,
+    this.keyboardType,
+    this.textInputAction,
+    this.trailing,
+    this.focusNode,
+    this.minLines = 1,
+    this.maxLines = 1,
+  });
+
+  /// Visible lines at minimum, growing to [maxLines]. Ignored when [obscure].
+  final int minLines;
+  final int maxLines;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final String? label;
+  final String? hint;
+  final String? helper;
+  final String? errorText;
+
+  /// Hides the text and adds a Show/Hide toggle. Also turns off suggestions
+  /// and autocorrect.
+  final bool obscure;
+  final bool enabled;
+  final bool autofocus;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final Widget? trailing;
+
+  @override
+  State<SuTextField> createState() => _SuTextFieldState();
+}
+
+class _SuTextFieldState extends State<SuTextField> {
+  late final TextEditingController _controller =
+      widget.controller ?? TextEditingController();
+  late final FocusNode _focus = widget.focusNode ?? FocusNode();
+  bool _reveal = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_rebuild);
+    _focus.addListener(_rebuild);
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_rebuild);
+    _focus.removeListener(_rebuild);
+    if (widget.controller == null) _controller.dispose();
+    if (widget.focusNode == null) _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SuTheme.of(context);
+    final hasError = widget.errorText != null;
+    final showHint = widget.hint != null && _controller.text.isEmpty;
+    final outline = hasError
+        ? c.negative
+        : (_focus.hasFocus ? c.focus : _clear);
+    return Semantics(
+      label: widget.label,
+      textField: true,
+      enabled: widget.enabled,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.label != null)
+            GestureDetector(
+              onTap: widget.enabled ? _focus.requestFocus : null,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: SuSpace.s2),
+                child: Text(widget.label!, style: SuType.caption(c)),
+              ),
+            ),
+          Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            padding: const EdgeInsets.only(left: SuSpace.s4),
+            decoration: BoxDecoration(
+              color: widget.enabled ? c.layerRaised : c.background,
+              border: Border(bottom: BorderSide(color: c.borderStrong)),
+            ),
+            foregroundDecoration: BoxDecoration(
+              border: Border.all(color: outline, width: 2),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Stack(
+                    alignment: Alignment.centerLeft,
+                    children: [
+                      if (showHint)
+                        IgnorePointer(
+                          child: Text(
+                            widget.hint!,
+                            style: SuType.body(c).copyWith(color: c.textSubtle),
+                          ),
+                        ),
+                      EditableText(
+                        controller: _controller,
+                        focusNode: _focus,
+                        style: SuType.body(c),
+                        cursorColor: c.text,
+                        backgroundCursorColor: c.layerRaised,
+                        selectionColor: c.accent.withValues(alpha: 0.3),
+                        obscureText: widget.obscure && !_reveal,
+                        autocorrect: !widget.obscure,
+                        enableSuggestions: !widget.obscure,
+                        readOnly: !widget.enabled,
+                        autofocus: widget.autofocus,
+                        keyboardType: widget.keyboardType,
+                        textInputAction:
+                            widget.textInputAction ??
+                            (widget.maxLines > 1
+                                ? TextInputAction.newline
+                                : null),
+                        onChanged: widget.onChanged,
+                        onSubmitted: widget.onSubmitted,
+                        minLines: widget.obscure ? 1 : widget.minLines,
+                        maxLines: widget.obscure ? 1 : widget.maxLines,
+                      ),
+                    ],
+                  ),
+                ),
+                if (widget.obscure)
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _reveal = !_reveal),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: SuSpace.s4,
+                        vertical: SuSpace.s3,
+                      ),
+                      child: Text(
+                        _reveal ? 'Hide' : 'Show',
+                        style: SuType.body(c)
+                            .copyWith(fontSize: 14, color: c.accentText),
+                      ),
+                    ),
+                  ),
+                ?widget.trailing,
+              ],
+            ),
+          ),
+          if (hasError || widget.helper != null)
+            Padding(
+              padding: const EdgeInsets.only(top: SuSpace.s1 + 2),
+              child: Text(
+                widget.errorText ?? widget.helper!,
+                style: SuType.caption(c)
+                    .copyWith(color: hasError ? c.negative : c.textSubtle),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ───────────────────────── Checkbox ─────────────────────────
+
+class SuCheckbox extends StatelessWidget {
+  const SuCheckbox({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final bool value;
+
+  /// Null disables the checkbox.
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SuTheme.of(context);
+    final enabled = onChanged != null;
+    void toggle() => onChanged?.call(!value);
+    return _Choice(
+      enabled: enabled,
+      onActivate: toggle,
+      semantics: (checked: value, label: label),
+      builder: (focused) => Row(
+        children: [
+          Container(
+            width: 20,
+            height: 20,
+            decoration: BoxDecoration(
+              color: value ? c.accent : _clear,
+              border: Border.all(
+                color: value ? c.accent : c.borderStrong,
+                width: 2,
+              ),
+            ),
+            foregroundDecoration: focused
+                ? BoxDecoration(border: Border.all(color: c.focus, width: 2))
+                : null,
+            child: value
+                ? Icon(
+                    LucideIcons.check,
+                    key: const Key('su-check-mark'),
+                    size: 16,
+                    color: c.onAccent,
+                  )
+                : null,
+          ),
+          const SizedBox(width: SuSpace.s3),
+          Expanded(
+            child: Text(
+              label,
+              style: SuType.body(c)
+                  .copyWith(color: enabled ? c.text : c.borderStrong),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Shared tap/keyboard/focus handling for checkbox and radio rows.
+class _Choice extends StatefulWidget {
+  const _Choice({
+    required this.enabled,
+    required this.onActivate,
+    required this.semantics,
+    required this.builder,
+  });
+
+  final bool enabled;
+  final VoidCallback onActivate;
+  final ({bool checked, String label}) semantics;
+  final Widget Function(bool focused) builder;
+
+  @override
+  State<_Choice> createState() => _ChoiceState();
+}
+
+class _ChoiceState extends State<_Choice> {
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    checked: widget.semantics.checked,
+    label: widget.semantics.label,
+    enabled: widget.enabled,
+    excludeSemantics: true,
+    onTap: widget.enabled ? widget.onActivate : null,
+    child: FocusableActionDetector(
+      enabled: widget.enabled,
+      mouseCursor: widget.enabled
+          ? SystemMouseCursors.click
+          : MouseCursor.defer,
+      onShowFocusHighlight: (v) => setState(() => _focus = v),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onActivate();
+            return null;
+          },
+        ),
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.enabled ? widget.onActivate : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: SuSpace.s2 + 2),
+          child: widget.builder(_focus),
+        ),
+      ),
+    ),
+  );
+}
+
+// ───────────────────────── Radio group ─────────────────────────
+
+/// Mutually exclusive options. Square marks, to keep the language free of
+/// circles: a selected option shows a solid inner block.
+class SuRadioGroup<T> extends StatelessWidget {
+  const SuRadioGroup({
+    super.key,
+    required this.options,
+    required this.value,
+    required this.onChanged,
+    this.label,
+    this.itemKey,
+  });
+
+  final Map<T, String> options;
+  final T? value;
+  final ValueChanged<T> onChanged;
+  final String? label;
+  final Key Function(T value)? itemKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SuTheme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: SuSpace.s1),
+            child: Text(label!, style: SuType.caption(c)),
+          ),
+        for (final e in options.entries)
+          KeyedSubtree(
+            key: itemKey?.call(e.key),
+            child: _Choice(
+              enabled: true,
+              onActivate: () => onChanged(e.key),
+              semantics: (checked: e.key == value, label: e.value),
+              builder: (focused) => Row(
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: e.key == value ? c.accent : c.borderStrong,
+                        width: 2,
+                      ),
+                    ),
+                    foregroundDecoration: focused
+                        ? BoxDecoration(
+                            border: Border.all(color: c.focus, width: 2),
+                          )
+                        : null,
+                    child: e.key == value
+                        ? Container(
+                            key: const Key('su-radio-mark'),
+                            width: 10,
+                            height: 10,
+                            color: c.accent,
+                          )
+                        : null,
+                  ),
+                  const SizedBox(width: SuSpace.s3),
+                  Expanded(child: Text(e.value, style: SuType.body(c))),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// ───────────────────────── Dropdown ─────────────────────────
+
+class SuDropdown<T> extends StatefulWidget {
+  const SuDropdown({
+    super.key,
+    required this.options,
+    required this.value,
+    required this.onChanged,
+    this.label,
+    this.hint = 'Select',
+  });
+
+  final Map<T, String> options;
+  final T? value;
+  final ValueChanged<T> onChanged;
+  final String? label;
+  final String hint;
+
+  @override
+  State<SuDropdown<T>> createState() => _SuDropdownState<T>();
+}
+
+class _SuDropdownState<T> extends State<SuDropdown<T>> {
+  final _portal = OverlayPortalController();
+  final _link = LayerLink();
+  double _width = 0;
+  bool _open = false;
+
+  void _toggle() {
+    setState(() => _open = !_open);
+    _open ? _portal.show() : _portal.hide();
+  }
+
+  void _close() {
+    if (!_open) return;
+    setState(() => _open = false);
+    _portal.hide();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SuTheme.of(context);
+    final selected = widget.value == null ? null : widget.options[widget.value];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (widget.label != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: SuSpace.s2),
+            child: Text(widget.label!, style: SuType.caption(c)),
+          ),
+        LayoutBuilder(
+          builder: (context, box) {
+            _width = box.maxWidth;
+            return CompositedTransformTarget(
+              link: _link,
+              child: OverlayPortal(
+                controller: _portal,
+                overlayChildBuilder: (_) => SuTheme(colors: c, child: _menu(c)),
+                child: Semantics(
+                  button: true,
+                  expanded: _open,
+                  label: widget.label ?? widget.hint,
+                  value: selected,
+                  excludeSemantics: true,
+                  onTap: _toggle,
+                  child: FocusableActionDetector(
+                    mouseCursor: SystemMouseCursors.click,
+                    actions: {
+                      ActivateIntent: CallbackAction<ActivateIntent>(
+                        onInvoke: (_) {
+                          _toggle();
+                          return null;
+                        },
+                      ),
+                    },
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _toggle,
+                      child: Container(
+                        height: 48,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: SuSpace.s4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: c.layerRaised,
+                          border: Border(
+                            bottom: BorderSide(color: c.borderStrong),
+                          ),
+                        ),
+                        foregroundDecoration: _open
+                            ? BoxDecoration(
+                                border: Border.all(color: c.focus, width: 2),
+                              )
+                            : null,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                selected ?? widget.hint,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: SuType.body(c).copyWith(
+                                  color: selected == null
+                                      ? c.textSubtle
+                                      : c.text,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              _open
+                                  ? LucideIcons.chevronUp
+                                  : LucideIcons.chevronDown,
+                              size: 18,
+                              color: c.text,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _menu(SuColors c) => Stack(
+    children: [
+      Positioned.fill(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _close,
+          child: const SizedBox.expand(),
+        ),
+      ),
+      CompositedTransformFollower(
+        link: _link,
+        targetAnchor: Alignment.bottomLeft,
+        followerAnchor: Alignment.topLeft,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: _width,
+            child: Container(
+              decoration: BoxDecoration(
+                color: c.layer,
+                border: Border.all(color: c.borderStrong),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final e in widget.options.entries)
+                    _MenuRow(
+                      label: e.value,
+                      selected: e.key == widget.value,
+                      onTap: () {
+                        widget.onChanged(e.key);
+                        _close();
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class _MenuRow extends StatefulWidget {
+  const _MenuRow({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_MenuRow> createState() => _MenuRowState();
+}
+
+class _MenuRowState extends State<_MenuRow> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SuTheme.of(context);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: Semantics(
+        button: true,
+        selected: widget.selected,
+        label: widget.label,
+        excludeSemantics: true,
+        onTap: widget.onTap,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: Container(
+            height: 48,
+            padding: const EdgeInsets.symmetric(horizontal: SuSpace.s4),
+            alignment: Alignment.centerLeft,
+            decoration: BoxDecoration(
+              color: _hover || widget.selected ? c.layerRaised : _clear,
+              border: Border(
+                left: BorderSide(
+                  color: widget.selected ? c.accent : _clear,
+                  width: 3,
+                ),
+              ),
+            ),
+            child: Text(
+              widget.label,
+              style: SuType.body(c).copyWith(
+                fontWeight: widget.selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ───────────────────────── Icon button ─────────────────────────
+
+class SuIconButton extends StatefulWidget {
+  const SuIconButton({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+    required this.semanticLabel,
+  });
+
+  final IconData icon;
+  final VoidCallback? onPressed;
+  final String semanticLabel;
+
+  @override
+  State<SuIconButton> createState() => _SuIconButtonState();
+}
+
+class _SuIconButtonState extends State<SuIconButton> {
+  bool _hover = false;
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SuTheme.of(context);
+    final enabled = widget.onPressed != null;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: widget.semanticLabel,
+      excludeSemantics: true,
+      onTap: widget.onPressed,
+      child: FocusableActionDetector(
+        enabled: enabled,
+        mouseCursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
+        onShowHoverHighlight: (v) => setState(() => _hover = v),
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onPressed?.call();
+              return null;
+            },
+          ),
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onPressed,
+          child: Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            color: _hover && enabled ? c.layerRaised : null,
+            foregroundDecoration: _focus
+                ? BoxDecoration(border: Border.all(color: c.focus, width: 2))
+                : null,
+            child: Icon(
+              widget.icon,
+              size: 20,
+              color: enabled ? c.text : c.borderStrong,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,85 @@
+# Sutra UI
+
+A small, adaptive design language for Flutter apps. **No Material, Fluent or
+Cupertino dependency**: it is built directly on Flutter's `widgets` layer.
+
+## Design language
+Sharp, flat and bordered. The structure follows IBM Carbon's principles; type is
+IBM Plex Sans and Plex Mono (SIL OFL, bundled in the package).
+
+* **Rectangles only.** There is one radius: none (`SuRadius.none`).
+* **No shadows.** Depth is a tonal layer step plus a 1 px hairline.
+* **Buttons** are 48 px rectangles: label on the left, optional icon on the far
+  right. Four kinds: primary, secondary, tertiary, ghost.
+* **Selection is a bar**, not a highlighted pill: on the leading edge in the
+  sidebar and rail, on the top edge in the bottom bar.
+* **Controls:** square-thumb toggle with an On/Off label, thin slider with a
+  bar thumb, boxed content switcher with an inverted selection.
+* **Colour carries meaning.** Blue is for action; green, amber and red are status.
+
+These rules are enforced by `test/design/flat_sharp_test.dart`, which fails if
+any widget gains a rounded corner, a shadow or a non-rectangular shape.
+
+## Use
+```yaml
+dependencies:
+  sutra_ui:
+    path: ../sutra_ui
+```
+```dart
+import 'package:sutra_ui/sutra_ui.dart';
+
+void main() => runApp(
+  SuApp(
+    home: SuAdaptiveScaffold(
+      destinations: const [
+        SuDestination(label: 'Home', icon: IconData(0xe000)),
+        SuDestination(label: 'Settings', icon: IconData(0xe001)),
+      ],
+      selectedIndex: 0,
+      onSelected: (_) {},
+      body: const Center(child: Text('Hello')),
+    ),
+  ),
+);
+```
+
+## What is inside
+| Area | API |
+|---|---|
+| App root | `SuApp` (light/dark from the system, or forced) |
+| Tokens | `SuColors` (light/dark), `SuType`, `SuSpace` (4-pt scale), `SuTheme.of(context)` |
+| Layout | `WindowSize` (compact < 600, medium < 840, expanded), `SuAdaptiveScaffold`, `SuTwoPane` |
+| Widgets | `SuButton` (primary / secondary / tertiary / ghost), `SuCard`, `SuSwitchTile`, `SuSlider`, `SuSegmented`, `SuMeter`, `SuSelectableText` |
+
+### Adaptive behaviour
+| Window | Navigation | List/detail |
+|---|---|---|
+| compact (phone) | bottom bar, top selection bar | one pane at a time |
+| medium (tablet portrait) | icon rail with labels, leading selection bar | one pane at a time |
+| expanded (tablet landscape, desktop) | full sidebar + optional header | list and detail side by side |
+
+## Principles
+- Tokens, not magic numbers. Use `SuSpace`, `SuType`, `SuColors`.
+- Accessibility is tested: text pairs meet 4.5:1 and graphics 3:1 contrast in
+  both themes (see `test/widgets/widgets_test.dart`).
+- Every interactive widget works with mouse, touch, keyboard and screen readers.
+- Colour carries meaning (status), never decoration.
+
+## Gallery
+`example/` is a gallery app: foundations (colour, type, spacing, radius),
+interactive controls, and a list/detail layout demo. It shows the live window
+size class and has a System / Light / Dark switch.
+```bash
+cd example
+flutter run -d macos      # or an Android device id, or chrome
+flutter test              # renders every page at phone, tablet and desktop sizes, both themes
+```
+
+## Develop
+```bash
+flutter pub get && flutter analyze && flutter test
+```
+
+## License
+MIT. Bundled fonts are under the SIL Open Font License (`assets/fonts/OFL-IBMPlex.txt`).
