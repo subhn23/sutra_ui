@@ -29,6 +29,13 @@ Plain HTML custom elements. No framework and no build step.
 * `su-event-calendar`: `events`, `date`, `view` (`month`, `week`, `day`).
   Dates without a time zone are local time.
 
+* `su-date-range-picker`: `value` is `2026-12-24/2026-12-28`.
+* `su-file-upload`: `accept`, `max-size` (bytes), `multiple`. Set
+  `el.upload = async (file, onProgress, signal) => {}` to upload as files are
+  added. Without it, they are submitted with the form. The checks are a
+  convenience; the server must check again.
+* `su-tree-table`: `rows` is nested through `children`; each row needs an `id`.
+
 ## Differences from the Flutter package
 * Date, time and combo box use the browser's own controls, so their pop-ups
   look like the browser's, not Sutra's.

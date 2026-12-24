@@ -22,7 +22,7 @@
 - [ ] Keyboard focus ring audit and tab-order tests
 - [x] Golden tests (macOS only), 200% text, RTL and accessibility sweeps for the components added on 2026-12-24
 - [ ] Extend those sweeps to the older components
-- [ ] Date range picker, collapsing page header
+- [ ] Collapsing page header
 - [ ] Localisation (dates and built-in labels are English only)
 - [ ] Density option (comfortable / compact) for desktop
 - [x] Accent colour: `SuApp(accent:)`, contrast-safe derivation, 8 presets, `SuAccentPicker` with custom hex/HSB
@@ -47,7 +47,10 @@
 
 ## Advanced components
 - [x] Searchable select, data grid, event calendar (all three editions)
-- [ ] Date range picker
+- [x] Date range picker, file upload, tree table (all three editions)
+- [ ] Range picker: preset ranges ("last 7 days") and two months side by side
+- [ ] File upload: a gallery example wired to real file dialog and drop plugins
+- [ ] Tree table: row selection with checkboxes, pinned first column
 - [ ] Data grid: per-column filters, resizable columns, row virtualisation, editing
 - [ ] Event calendar: drag to move and resize, recurring events, all-day events spanning a row
 - [ ] Search select: keep the list on screen near the bottom edge

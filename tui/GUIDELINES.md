@@ -60,6 +60,9 @@ No animation except a spinner while work is in progress.
 | Chips, tag picker | `MultiSelect` |
 | Menu, list tile | `List` |
 | Searchable select | `SearchSelect` |
+| Date range picker | `DateRange`; chosen days are marked `*`, days between `·` |
+| File upload | `FileUpload`; a path is typed, or pasted by dropping a file |
+| Tree table | `TreeTable` |
 | Data grid | `DataGrid` |
 | Event calendar | `EventCalendar`; week and day are agenda lists, not time grids |
 | Toolbar, form | `Form` |
