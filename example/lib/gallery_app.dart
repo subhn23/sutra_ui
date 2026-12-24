@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:sutra_ui/sutra_ui.dart';
 
 import 'pages/appearance_page.dart';
+import 'pages/components_page.dart';
 import 'pages/content_page.dart';
 import 'pages/controls_page.dart';
 import 'pages/feedback_page.dart';
@@ -60,6 +61,7 @@ const _destinations = [
   SuDestination(label: 'Content', icon: LucideIcons.table),
   SuDestination(label: 'Layout', icon: LucideIcons.layoutPanelLeft),
   SuDestination(label: 'Widget map', icon: LucideIcons.map),
+  SuDestination(label: 'Components', icon: LucideIcons.blocks),
 ];
 
 class GalleryShell extends StatefulWidget {
@@ -91,7 +93,8 @@ class _GalleryShellState extends State<GalleryShell> {
     4 => const FeedbackPage(),
     5 => const ContentPage(),
     6 => const LayoutPage(),
-    _ => const WidgetMapPage(),
+    7 => const WidgetMapPage(),
+    _ => const ComponentsPage(),
   };
 
   @override

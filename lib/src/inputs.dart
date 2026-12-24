@@ -97,6 +97,7 @@ class _SuTextFieldState extends State<SuTextField> {
       textField: true,
       enabled: widget.enabled,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.label != null)
