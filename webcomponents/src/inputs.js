@@ -15,7 +15,8 @@ class Button extends SuElement {
     button:disabled, button:disabled:hover { background: var(--su-border); color: var(--su-text); opacity: .5; filter: none; }`;
   render() {
     const kind = this.getAttribute('kind') ?? 'primary';
-    return `<button part="button" type="button" class="${esc(kind)}" ${this.hasAttribute('disabled') ? 'disabled' : ''}>
+    const label = this.getAttribute('label');
+    return `<button part="button" type="button" class="${esc(kind)}" ${this.hasAttribute('disabled') ? 'disabled' : ''} ${label ? `aria-label="${esc(label)}"` : ''}>
       <span><slot></slot></span><slot name="icon"></slot></button>`;
   }
   wire() {
@@ -25,7 +26,7 @@ class Button extends SuElement {
     };
   }
 }
-define('su-button', Button, ['kind', 'disabled']);
+define('su-button', Button, ['kind', 'disabled', 'label']);
 
 class IconButton extends SuElement {
   static styles = `:host { display: inline-block; } button { display: grid; place-items: center; padding: 0; text-align: center; }`;
