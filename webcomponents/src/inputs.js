@@ -367,13 +367,13 @@ define('su-time-picker', TimePicker, [...dateAttrs, 'step']);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const iso = (d) => d.toISOString().slice(0, 10);
 
-class Calendar extends SuControl {
+export class Calendar extends SuControl {
   static styles = `:host { max-width: 340px; } .bar { display: flex; align-items: center; } .bar span { flex: 1; text-align: center; }
     .grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
     .grid button { min-width: 0; min-height: 40px; padding: 0; text-align: center; }
     .grid button[aria-pressed=true] { background: var(--su-accent); color: var(--su-on-accent); }`;
   render() {
-    const base = this._month ?? (this.value || iso(new Date())).slice(0, 7);
+    const base = this._month ?? (this.anchor() || iso(new Date())).slice(0, 7);
     this._month = base;
     const [y, m] = base.split('-').map(Number);
     const first = new Date(Date.UTC(y, m - 1, 1));
@@ -383,8 +383,9 @@ class Calendar extends SuControl {
     const max = this.getAttribute('max') ?? '9999-12-31';
     const cells = Array.from({ length: days }, (_, n) => {
       const d = iso(new Date(Date.UTC(y, m - 1, n + 1)));
-      return `<button type="button" class="quiet" data-key="${d}" aria-label="${n + 1} ${MONTHS[m - 1]} ${y}"
-        aria-pressed="${d === this.value}" ${d < min || d > max ? 'disabled' : ''}>${n + 1}</button>`;
+      const { pressed, note = '', inside = false } = this.mark(d);
+      return `<button type="button" class="quiet ${inside ? 'inside' : ''}" data-key="${d}" aria-label="${n + 1} ${MONTHS[m - 1]} ${y}${note}"
+        aria-pressed="${pressed}" ${d < min || d > max ? 'disabled' : ''}>${n + 1}</button>`;
     });
     return `<div class="bar"><button type="button" class="quiet" data-key="prev" aria-label="Previous month">‹</button>
       <span aria-live="polite">${MONTHS[m - 1]} ${y}</span>
@@ -400,7 +401,18 @@ class Calendar extends SuControl {
     };
     this.$('[data-key=prev]').onclick = () => go(-1);
     this.$('[data-key=next]').onclick = () => go(1);
-    this.$$('.grid button').forEach((b) => (b.onclick = () => { this.choose(b.dataset.key); this.update(); }));
+    this.$$('.grid button').forEach((b) => (b.onclick = () => this.pick(b.dataset.key)));
+  }
+  /** The day whose month is shown first. */
+  anchor() {
+    return this.value;
+  }
+  mark(d) {
+    return { pressed: d === this.value };
+  }
+  pick(d) {
+    this.choose(d);
+    this.update();
   }
 }
 define('su-calendar', Calendar, ['value', 'min', 'max']);
