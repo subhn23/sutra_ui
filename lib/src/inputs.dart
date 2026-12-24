@@ -73,6 +73,8 @@ class _SuTextFieldState extends State<SuTextField> {
     if (mounted) setState(() {});
   }
 
+  void _toggleReveal() => setState(() => _reveal = !_reveal);
+
   @override
   void dispose() {
     _controller.removeListener(_rebuild);
@@ -99,10 +101,15 @@ class _SuTextFieldState extends State<SuTextField> {
         children: [
           if (widget.label != null)
             GestureDetector(
+              // The field itself is the target for assistive technology.
+              excludeFromSemantics: true,
               onTap: widget.enabled ? _focus.requestFocus : null,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: SuSpace.s2),
-                child: Text(widget.label!, style: SuType.caption(c)),
+                // Already the field's semantic label.
+                child: ExcludeSemantics(
+                  child: Text(widget.label!, style: SuType.caption(c)),
+                ),
               ),
             ),
           Container(
@@ -155,18 +162,35 @@ class _SuTextFieldState extends State<SuTextField> {
                   ),
                 ),
                 if (widget.obscure)
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => setState(() => _reveal = !_reveal),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: SuSpace.s4,
-                        vertical: SuSpace.s3,
-                      ),
-                      child: Text(
-                        _reveal ? 'Hide' : 'Show',
-                        style: SuType.body(c)
-                            .copyWith(fontSize: 14, color: c.accentText),
+                  Semantics(
+                    // Its own node, not merged into the text field.
+                    container: true,
+                    button: true,
+                    label: _reveal ? 'Hide' : 'Show',
+                    excludeSemantics: true,
+                    onTap: _toggleReveal,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _toggleReveal,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minWidth: 48,
+                          minHeight: 48,
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          heightFactor: 1,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: SuSpace.s4,
+                            ),
+                            child: Text(
+                              _reveal ? 'Hide' : 'Show',
+                              style: SuType.body(c)
+                                  .copyWith(fontSize: 14, color: c.accentText),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -297,9 +321,16 @@ class _ChoiceState extends State<_Choice> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.enabled ? widget.onActivate : null,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: SuSpace.s2 + 2),
-          child: widget.builder(_focus),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            heightFactor: 1,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: SuSpace.s2 + 2),
+              child: widget.builder(_focus),
+            ),
+          ),
         ),
       ),
     ),
@@ -665,8 +696,8 @@ class _SuIconButtonState extends State<SuIconButton> {
           behavior: HitTestBehavior.opaque,
           onTap: widget.onPressed,
           child: Container(
-            width: 40,
-            height: 40,
+            width: 48,
+            height: 48,
             alignment: Alignment.center,
             color: _hover && enabled ? c.layerRaised : null,
             foregroundDecoration: _focus

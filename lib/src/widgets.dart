@@ -130,7 +130,7 @@ class _SuButtonState extends State<SuButton> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                label,
+                Flexible(child: label),
                 if (widget.icon != null) ...[
                   const SizedBox(width: SuSpace.s7),
                   Icon(widget.icon, size: 18, color: fg),
@@ -333,7 +333,7 @@ class _SuSliderState extends State<SuSlider> {
                 onHorizontalDragUpdate: (d) =>
                     _setFromDx(d.localPosition.dx, w),
                 child: SizedBox(
-                  height: 32,
+                  height: 48,
                   child: Stack(
                     alignment: Alignment.centerLeft,
                     children: [
@@ -392,8 +392,8 @@ class SuSegmented<T> extends StatelessWidget {
       heightFactor: 1,
       child: Container(
         decoration: BoxDecoration(border: Border.all(color: c.borderStrong)),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+        // Wraps rather than overflows when text is enlarged.
+        child: Wrap(
           children: [
             for (var i = 0; i < entries.length; i++)
               Semantics(
@@ -410,25 +410,28 @@ class SuSegmented<T> extends StatelessWidget {
                     cursor: SystemMouseCursors.click,
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 110),
-                      height: 40,
+                      constraints: const BoxConstraints(minHeight: 48),
                       padding: const EdgeInsets.symmetric(
                         horizontal: SuSpace.s5,
                       ),
-                      alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: entries[i].key == value ? c.text : c.layer,
                         border: i == 0
                             ? null
                             : Border(left: BorderSide(color: c.borderStrong)),
                       ),
-                      child: Text(
-                        entries[i].value,
-                        style: SuType.body(c).copyWith(
-                          fontSize: 14,
-                          height: 1.2,
-                          color: entries[i].key == value
-                              ? c.background
-                              : c.textSubtle,
+                      child: Center(
+                        widthFactor: 1,
+                        heightFactor: 1,
+                        child: Text(
+                          entries[i].value,
+                          style: SuType.body(c).copyWith(
+                            fontSize: 14,
+                            height: 1.2,
+                            color: entries[i].key == value
+                                ? c.background
+                                : c.textSubtle,
+                          ),
                         ),
                       ),
                     ),
