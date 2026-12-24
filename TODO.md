@@ -45,3 +45,10 @@
 - [ ] TUI: try in several real terminals; mouse support
 - [ ] Publish the npm package and tag the Go module
 
+## Advanced components
+- [x] Searchable select, data grid, event calendar (all three editions)
+- [ ] Date range picker
+- [ ] Data grid: per-column filters, resizable columns, row virtualisation, editing
+- [ ] Event calendar: drag to move and resize, recurring events, all-day events spanning a row
+- [ ] Search select: keep the list on screen near the bottom edge
+

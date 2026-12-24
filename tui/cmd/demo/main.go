@@ -22,7 +22,7 @@ type model struct {
 func newModel() *model {
 	m := &model{
 		palette: sutra.Dark,
-		nav:     &sutra.Scaffold{Destinations: []string{"Controls", "Inputs", "Data"}},
+		nav:     &sutra.Scaffold{Destinations: []string{"Controls", "Inputs", "Data", "Calendar"}},
 		width:   80,
 	}
 	m.pages = []*sutra.Form{
@@ -41,9 +41,21 @@ func newModel() *model {
 			&sutra.TimePicker{Label: "Time", Hour: 9, Minute: 30},
 		}},
 		{Widgets: []sutra.Widget{
-			&sutra.Table{Columns: []string{"Name", "Kind"}, Rows: [][]string{{"Mail", "Login"}, {"Bank", "Card"}, {"Wi-Fi", "Note"}}, PageSize: 2},
+			&sutra.SearchSelect{Label: "Owner", Multiple: true, Options: []sutra.Option{
+				{Value: "1", Label: "Asha", Group: "Admin"}, {Value: "2", Label: "Ravi", Group: "Staff"},
+			}},
+			&sutra.DataGrid{Selectable: true, PageSize: 2, Columns: []sutra.GridColumn{
+				{Title: "Name", Width: 14, Pinned: true, Sortable: true},
+				{Title: "Uses", Width: 8, Numeric: true, Sortable: true},
+				{Title: "Kind", Width: 12, Sortable: true},
+			}, Rows: [][]string{{"Mail", "30", "Login"}, {"Bank", "9", "Card"}, {"Wi-Fi", "100", "Note"}}},
 			&sutra.Tree{Nodes: []*sutra.Node{{Label: "Vault", Open: true, Children: []*sutra.Node{{Label: "Logins"}, {Label: "Cards"}}}}},
 			&sutra.Reorderable{Items: []string{"First", "Second", "Third"}},
+		}},
+		{Widgets: []sutra.Widget{
+			&sutra.EventCalendar{Date: time.Now(), Events: []sutra.Event{
+				{Title: "Standup", Start: time.Now(), End: time.Now().Add(time.Hour)},
+			}},
 		}},
 	}
 	m.picker = &sutra.Picker{Commands: []sutra.Command{

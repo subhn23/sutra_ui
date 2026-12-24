@@ -117,4 +117,54 @@ Map<String, Widget> catalogue() => {
       ['Mail', 'Login'],
     ],
   ),
+  'search_select': SuSearchSelect<int>(
+    label: 'Owner',
+    multiple: true,
+    options: const [SuOption(1, 'Asha'), SuOption(2, 'Ravi')],
+    selected: const [SuOption(1, 'Asha')],
+    onChanged: (_) {},
+  ),
+  'data_grid': SuDataGrid<(String, int)>(
+    filterable: true,
+    pageSize: 2,
+    selected: const {('Mail', 3)},
+    onSelected: (_) {},
+    columns: [
+      SuColumn(
+        title: 'Name',
+        text: (r) => r.$1,
+        sortBy: (r) => r.$1,
+        width: 100,
+        pinned: true,
+      ),
+      SuColumn(title: 'Uses', text: (r) => '${r.$2}', numeric: true),
+    ],
+    rows: const [('Mail', 3), ('Bank', 9)],
+  ),
+  'event_calendar_month': _calendar(SuCalendarView.month),
+  'event_calendar_week': _calendar(SuCalendarView.week),
+  'event_calendar_day': _calendar(SuCalendarView.day),
 };
+
+Widget _calendar(SuCalendarView view) => SuEventCalendar(
+  date: DateTime(2026, 12, 24),
+  view: view,
+  onDateChanged: (_) {},
+  onViewChanged: (_) {},
+  onEventTap: (_) {},
+  events: [
+    SuEvent(
+      id: 'a',
+      title: 'Standup',
+      start: DateTime(2026, 12, 24, 9),
+      end: DateTime(2026, 12, 24, 10),
+    ),
+    SuEvent(
+      id: 'b',
+      title: 'Review',
+      start: DateTime(2026, 12, 24, 9, 30),
+      end: DateTime(2026, 12, 24, 11),
+      status: SuStatus.warning,
+    ),
+  ],
+);

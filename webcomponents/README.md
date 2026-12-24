@@ -20,6 +20,15 @@ Plain HTML custom elements. No framework and no build step.
 * **Toasts:** `import { toast } from 'sutra-ui'`.
 * **Forms:** inputs work with native `<form>` submit, reset and `required`.
 
+## Advanced components
+* `su-search-select`: add `multiple` for several values (`value` is then a
+  JSON array). Set `el.load = async (query) => options` to fetch matches.
+* `su-data-grid`: `selectable`, `filterable`, `page-size`. Set
+  `el.renderers = { key: (value, row) => Node }` for custom cells. Listen for
+  `su-select-change`.
+* `su-event-calendar`: `events`, `date`, `view` (`month`, `week`, `day`).
+  Dates without a time zone are local time.
+
 ## Differences from the Flutter package
 * Date, time and combo box use the browser's own controls, so their pop-ups
   look like the browser's, not Sutra's.
