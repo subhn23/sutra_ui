@@ -59,6 +59,9 @@ No animation except a spinner while work is in progress.
 | Spin button | `Slider` |
 | Chips, tag picker | `MultiSelect` |
 | Menu, list tile | `List` |
+| Searchable select | `SearchSelect` |
+| Data grid | `DataGrid` |
+| Event calendar | `EventCalendar`; week and day are agenda lists, not time grids |
 | Toolbar, form | `Form` |
 | Sheet, drawer, popover, teaching popover | `Card` or `Dialog` |
 | Toast | a `Notice` the program removes after a few seconds |

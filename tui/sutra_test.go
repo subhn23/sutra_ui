@@ -224,6 +224,10 @@ func catalogue() map[string]Static {
 		"dialog":      &Dialog{Title: "T", Body: long, Actions: []string{"OK"}, Open: true},
 		"picker":      &Picker{Open: true, Commands: []Command{{Label: long}}},
 		"form":        &Form{Widgets: []Widget{&Checkbox{Label: long}}},
+		"select":      &SearchSelect{Label: long, Options: []Option{{Value: "1", Label: long, Group: long}}},
+		"grid":        &DataGrid{Selectable: true, PageSize: 2, Columns: []GridColumn{{Title: long, Width: 30, Pinned: true, Sortable: true}, {Title: long, Width: 50}}, Rows: [][]string{{long, long}}},
+		"month":       &EventCalendar{Date: time.Date(2026, 12, 24, 0, 0, 0, 0, time.UTC), Events: sample()},
+		"week":        &EventCalendar{Date: time.Date(2026, 12, 24, 0, 0, 0, 0, time.UTC), Events: sample(), Shows: Week},
 	}
 }
 

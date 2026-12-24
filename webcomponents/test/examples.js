@@ -59,4 +59,7 @@ export const examples = {
   sheet: `<su-sheet heading="Share">Body</su-sheet>`,
   drawer: `<su-drawer heading="Filters">Body</su-drawer>`,
   'command-palette': `<su-command-palette commands='["New item","Lock vault"]'></su-command-palette>`,
+  'search-select': `<su-search-select label="Owner" multiple value='["1"]' options='[{"value":"1","label":"Asha","group":"Admin"},{"value":"2","label":"Ravi","group":"Staff"}]'></su-search-select>`,
+  'data-grid': `<su-data-grid selectable filterable page-size="2" columns='[{"key":"name","title":"Name","sortable":true,"pinned":true},{"key":"uses","title":"Uses","type":"number","sortable":true}]' rows='[{"name":"Mail","uses":30},{"name":"Bank","uses":9},{"name":"Wifi","uses":100}]'></su-data-grid>`,
+  'event-calendar': ['month', 'week', 'day'].map((view) => `<su-event-calendar date="2026-12-24" view="${view}" events='[{"id":"a","title":"Standup","start":"2026-12-24T09:00","end":"2026-12-24T10:00"},{"id":"b","title":"Review","start":"2026-12-24T09:30","end":"2026-12-24T11:00","status":"warning"}]'></su-event-calendar>`).join(''),
 };
