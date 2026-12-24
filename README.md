@@ -44,13 +44,29 @@ void main() => runApp(
 );
 ```
 
-## What is inside
+## Three editions
+| Edition | Where | Test |
+|---|---|---|
+| Flutter widgets | `lib/` | `flutter test` |
+| Web components (HTML custom elements) | [`webcomponents/`](webcomponents/README.md) | `npm test` |
+| Terminal components (Go, Bubble Tea) | [`tui/`](tui/README.md) | `go test ./...` |
+
+Colours come from `lib/src/tokens.dart`. After changing them, run
+`node tool/gen_tokens.mjs` to update the web and terminal copies.
+
+## What is inside the Flutter package
 | Area | API |
 |---|---|
-| App root | `SuApp` (light/dark from the system, or forced) |
-| Tokens | `SuColors` (light/dark), `SuType`, `SuSpace` (4-pt scale), `SuTheme.of(context)` |
-| Layout | `WindowSize` (compact < 600, medium < 840, expanded), `SuAdaptiveScaffold`, `SuTwoPane` |
-| Widgets | `SuButton` (primary / secondary / tertiary / ghost), `SuCard`, `SuSwitchTile`, `SuSlider`, `SuSegmented`, `SuMeter`, `SuSelectableText` |
+| App root and tokens | `SuApp`, `SuColors`, `SuType`, `SuSpace`, `SuTheme`, `SuAccents`, `SuAccentPicker` |
+| Layout | `WindowSize`, `SuAdaptiveScaffold`, `SuTwoPane`, `SuPageHeader`, `SuToolbar`, `SuCard`, `SuDivider`, `SuScrollbar` |
+| Actions and navigation | `SuButton`, `SuIconButton`, `SuLink`, `SuBreadcrumb`, `SuTabs`, `SuTree`, `SuMenu`, `showSuCommandPalette`, `SuStepper` |
+| Inputs | `SuTextField`, `SuTextFormField`, `SuSearchField`, `SuComboBox`, `SuCheckbox`, `SuSwitchTile`, `SuRadioGroup`, `SuDropdown`, `SuSegmented`, `SuSlider`, `SuRangeSlider`, `SuSpinButton`, `SuRating`, `SuChip`, `SuTagPicker`, `SuSearchSelect`, `SuColorPicker`, `SuCalendar`, `SuDatePicker`, `SuTimePicker`, `SuField`, `SuInfoLabel` |
+| Display | `SuListTile`, `SuTag`, `SuBadge`, `SuAvatar`, `SuAvatarGroup`, `SuPersona`, `SuImage`, `SuAccordion`, `SuCarousel`, `SuReorderableList`, `SuDataTable`, `SuPaginatedTable`, `SuDataGrid`, `SuEventCalendar`, `SuMeter`, `SuSelectableText` |
+| Feedback and overlays | `SuNotification`, `showSuToast`, `SuProgressBar`, `SuSpinner`, `SuSkeleton`, `SuRefresh`, `showSuDialog` + `SuDialog`, `showSuSheet`, `showSuDrawer`, `SuTooltip`, `SuPopover`, `SuTeachingPopover` |
+
+## Terminal (TUI) guidelines
+The terminal edition follows the same design language with what a character
+grid offers. The full rules are in [`tui/GUIDELINES.md`](tui/GUIDELINES.md).
 
 ### Adaptive behaviour
 | Window | Navigation | List/detail |
@@ -80,6 +96,9 @@ flutter test              # renders every page at phone, tablet and desktop size
 ```bash
 flutter pub get && flutter analyze && flutter test
 ```
+Golden images live in `test/golden/images`. They differ between operating
+systems, so they run on macOS only and are skipped in CI. After an intended
+visual change: `flutter test --update-goldens test/golden`, then review the diff.
 
 ## License
 MIT. Bundled fonts are under the SIL Open Font License (`assets/fonts/OFL-IBMPlex.txt`).
