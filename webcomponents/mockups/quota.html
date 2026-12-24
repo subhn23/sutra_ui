@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi quota: user page mockup</title>
+  <link rel="stylesheet" href="../src/sutra.css">
+  <link rel="stylesheet" href="quota.css">
+  <script type="module" src="quota.js"></script>
+</head>
+<body>
+  <su-page-header id="header">
+    <su-segmented id="role" label="Viewing as" value="user" options='[["user","User"],["admin","Admin"]]'></su-segmented>
+  </su-page-header>
+  <main id="app"></main>
+  <footer class="note">Mockup with sample data. Nothing is saved and no device is really blocked.</footer>
+  <su-dialog id="confirm" heading="Block device?">
+    <p id="confirm-text"></p>
+    <su-button slot="actions" kind="secondary" id="confirm-no">Cancel</su-button>
+    <su-button slot="actions" id="confirm-yes">Block device</su-button>
+  </su-dialog>
+</body>
+</html>
