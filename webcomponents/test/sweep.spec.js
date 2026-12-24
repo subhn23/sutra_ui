@@ -19,7 +19,7 @@ async function mount(page, name) {
 
 test('every element in the package has an example', async ({ page }) => {
   await page.goto('/test/blank.html');
-  const sources = await Promise.all(['inputs', 'display', 'navigation', 'overlays', 'advanced'].map(
+  const sources = await Promise.all(['inputs', 'display', 'navigation', 'overlays', 'advanced', 'data'].map(
     async (f) => (await page.request.get(`/src/${f}.js`)).text()));
   const defined = sources.join('').match(/define\('su-[a-z-]+'/g).map((m) => m.slice(11, -1));
   expect(Object.keys(examples).sort()).toEqual(defined.sort());

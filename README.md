@@ -60,8 +60,8 @@ Colours come from `lib/src/tokens.dart`. After changing them, run
 | App root and tokens | `SuApp`, `SuColors`, `SuType`, `SuSpace`, `SuTheme`, `SuAccents`, `SuAccentPicker` |
 | Layout | `WindowSize`, `SuAdaptiveScaffold`, `SuTwoPane`, `SuPageHeader`, `SuToolbar`, `SuCard`, `SuDivider`, `SuScrollbar` |
 | Actions and navigation | `SuButton`, `SuIconButton`, `SuLink`, `SuBreadcrumb`, `SuTabs`, `SuTree`, `SuMenu`, `showSuCommandPalette`, `SuStepper` |
-| Inputs | `SuTextField`, `SuTextFormField`, `SuSearchField`, `SuComboBox`, `SuCheckbox`, `SuSwitchTile`, `SuRadioGroup`, `SuDropdown`, `SuSegmented`, `SuSlider`, `SuRangeSlider`, `SuSpinButton`, `SuRating`, `SuChip`, `SuTagPicker`, `SuSearchSelect`, `SuColorPicker`, `SuCalendar`, `SuDatePicker`, `SuTimePicker`, `SuField`, `SuInfoLabel` |
-| Display | `SuListTile`, `SuTag`, `SuBadge`, `SuAvatar`, `SuAvatarGroup`, `SuPersona`, `SuImage`, `SuAccordion`, `SuCarousel`, `SuReorderableList`, `SuDataTable`, `SuPaginatedTable`, `SuDataGrid`, `SuEventCalendar`, `SuMeter`, `SuSelectableText` |
+| Inputs | `SuTextField`, `SuTextFormField`, `SuSearchField`, `SuComboBox`, `SuCheckbox`, `SuSwitchTile`, `SuRadioGroup`, `SuDropdown`, `SuSegmented`, `SuSlider`, `SuRangeSlider`, `SuSpinButton`, `SuRating`, `SuChip`, `SuTagPicker`, `SuSearchSelect`, `SuColorPicker`, `SuCalendar`, `SuDatePicker`, `SuDateRangePicker`, `SuTimePicker`, `SuFileUpload`, `SuField`, `SuInfoLabel` |
+| Display | `SuListTile`, `SuTag`, `SuBadge`, `SuAvatar`, `SuAvatarGroup`, `SuPersona`, `SuImage`, `SuAccordion`, `SuCarousel`, `SuReorderableList`, `SuDataTable`, `SuPaginatedTable`, `SuDataGrid`, `SuTreeTable`, `SuEventCalendar`, `SuMeter`, `SuSelectableText` |
 | Feedback and overlays | `SuNotification`, `showSuToast`, `SuProgressBar`, `SuSpinner`, `SuSkeleton`, `SuRefresh`, `showSuDialog` + `SuDialog`, `showSuSheet`, `showSuDrawer`, `SuTooltip`, `SuPopover`, `SuTeachingPopover` |
 
 ## Terminal (TUI) guidelines
