@@ -11,6 +11,9 @@ Future<void> loadSutraFonts() async {
     await loader.load();
   }
 
+  await load('packages/lucide_icons_flutter/Lucide', [
+    'packages/lucide_icons_flutter/assets/lucide.ttf',
+  ]);
   await load('packages/sutra_ui/IBMPlexSans', ['assets/fonts/IBMPlexSans.ttf']);
   await load('packages/sutra_ui/IBMPlexMono', [
     'assets/fonts/IBMPlexMono-Regular.ttf',

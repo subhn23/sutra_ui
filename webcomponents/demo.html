@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sutra UI web components</title>
+  <link rel="stylesheet" href="src/sutra.css">
+  <style>
+    main { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding: 24px; align-items: start; }
+    h2 { font: 400 14px 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body>
+  <main></main>
+  <script type="module">
+    import './src/index.js';
+    import { examples } from './test/examples.js';
+    const main = document.querySelector('main');
+    for (const [name, html] of Object.entries(examples)) {
+      const section = document.createElement('section');
+      section.innerHTML = `<h2>${name}</h2>${html}`;
+      main.append(section);
+      // Modal elements get a button that opens them.
+      const modal = section.querySelector('su-dialog, su-sheet, su-drawer, su-command-palette');
+      if (modal) {
+        const open = document.createElement('su-button');
+        open.textContent = `Open ${name}`;
+        open.onclick = () => modal.show();
+        section.append(open);
+      }
+    }
+  </script>
+</body>
+</html>

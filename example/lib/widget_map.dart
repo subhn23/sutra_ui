@@ -20,7 +20,6 @@ class WidgetMapEntry {
 }
 
 const _a = MapStatus.available;
-const _p = MapStatus.planned;
 const _n = MapStatus.notProvided;
 
 const widgetMap = <WidgetMapEntry>[
@@ -55,8 +54,8 @@ const widgetMap = <WidgetMapEntry>[
         'Floating, elevated circles hide content and need a shadow. '
         'Put the primary action in the page header or the list.',
   ),
-  WidgetMapEntry('Buttons', 'PopupMenuButton', _p, sutra: 'SuMenu'),
-  WidgetMapEntry('Buttons', 'MenuAnchor', _p, sutra: 'SuMenu'),
+  WidgetMapEntry('Buttons', 'PopupMenuButton', _a, sutra: 'SuMenu'),
+  WidgetMapEntry('Buttons', 'MenuAnchor', _a, sutra: 'SuMenu'),
   // Inputs
   WidgetMapEntry('Inputs', 'TextField', _a, sutra: 'SuTextField'),
   WidgetMapEntry('Inputs', 'TextFormField', _a, sutra: 'SuTextField'),
@@ -67,20 +66,20 @@ const widgetMap = <WidgetMapEntry>[
   WidgetMapEntry('Inputs', 'Switch', _a, sutra: 'SuSwitchTile'),
   WidgetMapEntry('Inputs', 'SwitchListTile', _a, sutra: 'SuSwitchTile'),
   WidgetMapEntry('Inputs', 'Slider', _a, sutra: 'SuSlider'),
-  WidgetMapEntry('Inputs', 'RangeSlider', _p, sutra: 'SuRangeSlider'),
+  WidgetMapEntry('Inputs', 'RangeSlider', _a, sutra: 'SuRangeSlider'),
   WidgetMapEntry('Inputs', 'DropdownButton', _a, sutra: 'SuDropdown'),
   WidgetMapEntry('Inputs', 'DropdownMenu', _a, sutra: 'SuDropdown'),
   WidgetMapEntry('Inputs', 'DropdownButtonFormField', _a, sutra: 'SuDropdown'),
-  WidgetMapEntry('Inputs', 'SearchBar', _p, sutra: 'SuSearchField'),
-  WidgetMapEntry('Inputs', 'Autocomplete', _p, sutra: 'SuComboBox'),
-  WidgetMapEntry('Inputs', 'DatePicker', _p, sutra: 'SuDatePicker'),
-  WidgetMapEntry('Inputs', 'TimePicker', _p, sutra: 'SuTimePicker'),
+  WidgetMapEntry('Inputs', 'SearchBar', _a, sutra: 'SuSearchField'),
+  WidgetMapEntry('Inputs', 'Autocomplete', _a, sutra: 'SuComboBox'),
+  WidgetMapEntry('Inputs', 'DatePicker', _a, sutra: 'SuDatePicker'),
+  WidgetMapEntry('Inputs', 'TimePicker', _a, sutra: 'SuTimePicker'),
   WidgetMapEntry('Inputs', 'Chip', _a, sutra: 'SuTag'),
-  WidgetMapEntry('Inputs', 'FilterChip', _p, sutra: 'SuTag(selectable)'),
+  WidgetMapEntry('Inputs', 'FilterChip', _a, sutra: 'SuChip(selected)'),
   WidgetMapEntry('Inputs', 'ChoiceChip', _a, sutra: 'SuSegmented'),
-  WidgetMapEntry('Inputs', 'ActionChip', _p, sutra: 'SuTag(onPressed)'),
-  WidgetMapEntry('Inputs', 'InputChip', _p, sutra: 'SuTag(onDeleted)'),
-  WidgetMapEntry('Inputs', 'Form', _p, sutra: 'SuForm'),
+  WidgetMapEntry('Inputs', 'ActionChip', _a, sutra: 'SuChip(onPressed)'),
+  WidgetMapEntry('Inputs', 'InputChip', _a, sutra: 'SuChip(onDeleted)'),
+  WidgetMapEntry('Inputs', 'Form', _a, sutra: 'Form + SuTextFormField'),
   // Display
   WidgetMapEntry('Display', 'Card', _a, sutra: 'SuCard'),
   WidgetMapEntry('Display', 'ListTile', _a, sutra: 'SuListTile'),
@@ -103,13 +102,13 @@ const widgetMap = <WidgetMapEntry>[
   WidgetMapEntry(
     'Display',
     'PaginatedDataTable',
-    _p,
-    sutra: 'SuDataTable(pageSize)',
+    _a,
+    sutra: 'SuPaginatedTable',
   ),
-  WidgetMapEntry('Display', 'Table', _p, sutra: 'SuDataTable'),
+  WidgetMapEntry('Display', 'Table', _a, sutra: 'SuDataTable'),
   WidgetMapEntry('Display', 'ExpansionTile', _a, sutra: 'SuAccordion'),
   WidgetMapEntry('Display', 'ExpansionPanelList', _a, sutra: 'SuAccordion'),
-  WidgetMapEntry('Display', 'Stepper', _p, sutra: 'SuStepper'),
+  WidgetMapEntry('Display', 'Stepper', _a, sutra: 'SuStepper'),
   WidgetMapEntry('Display', 'SelectableText', _a, sutra: 'SuSelectableText'),
   WidgetMapEntry(
     'Display',
@@ -120,10 +119,10 @@ const widgetMap = <WidgetMapEntry>[
   WidgetMapEntry(
     'Display',
     'ReorderableListView',
-    _p,
+    _a,
     sutra: 'SuReorderableList',
   ),
-  WidgetMapEntry('Display', 'Scrollbar', _p, sutra: 'SuScrollbar'),
+  WidgetMapEntry('Display', 'Scrollbar', _a, sutra: 'SuScrollbar'),
   WidgetMapEntry(
     'Display',
     'Dismissible',
@@ -144,7 +143,7 @@ const widgetMap = <WidgetMapEntry>[
     _a,
     sutra: 'SuSpinner',
   ),
-  WidgetMapEntry('Feedback', 'RefreshIndicator', _p, sutra: 'SuRefresh'),
+  WidgetMapEntry('Feedback', 'RefreshIndicator', _a, sutra: 'SuRefresh'),
   WidgetMapEntry('Feedback', 'SnackBar', _a, sutra: 'showSuToast'),
   WidgetMapEntry('Feedback', 'MaterialBanner', _a, sutra: 'SuNotification'),
   WidgetMapEntry(
@@ -161,12 +160,12 @@ const widgetMap = <WidgetMapEntry>[
   ),
   WidgetMapEntry('Feedback', 'Dialog', _a, sutra: 'showSuDialog + SuDialog'),
   WidgetMapEntry('Feedback', 'Tooltip', _a, sutra: 'SuTooltip'),
-  WidgetMapEntry('Feedback', 'BottomSheet', _p, sutra: 'showSuSheet'),
+  WidgetMapEntry('Feedback', 'BottomSheet', _a, sutra: 'showSuSheet'),
   WidgetMapEntry(
     'Feedback',
     'ShowDateRangePicker',
-    _p,
-    sutra: 'SuDatePicker(range)',
+    _a,
+    sutra: 'Two SuDatePicker fields',
   ),
   // Navigation
   WidgetMapEntry('Navigation', 'Scaffold', _a, sutra: 'SuAdaptiveScaffold'),
@@ -205,16 +204,11 @@ const widgetMap = <WidgetMapEntry>[
   WidgetMapEntry(
     'Navigation',
     'TabBarView',
-    _p,
+    _a,
     sutra: 'SuTabs + IndexedStack',
   ),
-  WidgetMapEntry('Navigation', 'AppBar', _p, sutra: 'SuPageHeader'),
-  WidgetMapEntry(
-    'Navigation',
-    'SliverAppBar',
-    _p,
-    sutra: 'SuPageHeader(collapsing)',
-  ),
+  WidgetMapEntry('Navigation', 'AppBar', _a, sutra: 'SuPageHeader'),
+  WidgetMapEntry('Navigation', 'SliverAppBar', _a, sutra: 'SuPageHeader'),
   WidgetMapEntry(
     'Navigation',
     'BottomAppBar',

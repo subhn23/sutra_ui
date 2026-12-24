@@ -1,4 +1,4 @@
-/// Sutra UI: an adaptive, Spectrum-inspired design language for Flutter.
+/// Sutra UI: an adaptive, Carbon-inspired design language for Flutter.
 /// No Material dependency.
 library;
 
@@ -6,6 +6,14 @@ export 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
 
 export 'src/accent.dart';
 export 'src/app.dart';
+export 'src/components/content.dart';
+export 'src/components/data_grid.dart';
+export 'src/components/dates.dart';
+export 'src/components/event_calendar.dart';
+export 'src/components/forms.dart';
+export 'src/components/navigation.dart';
+export 'src/components/panels.dart';
+export 'src/components/search_select.dart';
 export 'src/display.dart';
 export 'src/inputs.dart';
 export 'src/layout/adaptive_scaffold.dart';
