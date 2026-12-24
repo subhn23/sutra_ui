@@ -63,6 +63,10 @@ No animation except a spinner while work is in progress.
 | Date range picker | `DateRange`; chosen days are marked `*`, days between `·` |
 | File upload | `FileUpload`; a path is typed, or pasted by dropping a file |
 | Tree table | `TreeTable` |
+| Empty state | `EmptyState` |
+| View settings dialog | `ViewSettings` |
+| Wizard | `Wizard`; Ctrl+F next, Ctrl+B back |
+| Value help | `ValueHelp`; Ctrl+O searches |
 | Data grid | `DataGrid` |
 | Event calendar | `EventCalendar`; week and day are agenda lists, not time grids |
 | Toolbar, form | `Form` |

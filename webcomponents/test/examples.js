@@ -64,5 +64,9 @@ export const examples = {
   'date-range-picker': `<su-date-range-picker label="Stay" value="2026-12-24/2026-12-28"></su-date-range-picker>`,
   'file-upload': `<su-file-upload label="Attachments" accept=".pdf" max-size="5000000" multiple></su-file-upload>`,
   'tree-table': `<su-tree-table label="Accounts" open='["a"]' columns='[{"key":"name","title":"Account","sortable":true},{"key":"total","title":"Total","type":"number","sortable":true}]' rows='[{"id":"a","name":"Assets","total":30,"children":[{"id":"c","name":"Cash","total":30}]},{"id":"b","name":"Debts","total":5}]'></su-tree-table>`,
+  'empty-state': `<su-empty-state heading="No invoices yet" message="Invoices you create appear here."><su-button>New invoice</su-button></su-empty-state>`,
+  'view-settings': `<su-view-settings sorts='[["name","Name"]]' groups='[["kind","Kind"]]' filters='[{"key":"kind","label":"Kind","values":["Login","Card"]}]'></su-view-settings>`,
+  wizard: `<su-wizard steps='["Account","Confirm"]'><su-text-field slot="0" label="Name"></su-text-field><p slot="1">Ready</p></su-wizard>`,
+  'value-help': `<su-value-help label="Supplier" value="S01" columns='[{"key":"code","title":"Code"},{"key":"name","title":"Name"}]' rows='[{"code":"S01","name":"Acme"},{"code":"S02","name":"Bharat"}]'></su-value-help>`,
   'event-calendar': ['month', 'week', 'day'].map((view) => `<su-event-calendar date="2026-12-24" view="${view}" events='[{"id":"a","title":"Standup","start":"2026-12-24T09:00","end":"2026-12-24T10:00"},{"id":"b","title":"Review","start":"2026-12-24T09:30","end":"2026-12-24T11:00","status":"warning"}]'></su-event-calendar>`).join(''),
 };
