@@ -16,5 +16,11 @@ h2 { font-size: 1.25rem; margin: 0 0 12px; }
 .devices .meta { font-size: .875rem; color: var(--su-text-subtle); overflow-wrap: anywhere; }
 .devices su-progress { grid-column: 1 / -1; }
 
+.request { display: grid; gap: 8px; justify-items: start; margin-top: 12px; }
+.request su-notification { justify-self: stretch; }
+su-notification .row { margin-top: 8px; }
+
 .users { list-style: none; margin: 0; padding: 0; }
 .users su-list-item { cursor: pointer; }
+
+su-card > su-notification { margin-top: 8px; }

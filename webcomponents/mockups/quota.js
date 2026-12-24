@@ -31,7 +31,7 @@ const users = [
     device('Work laptop', 'Laptop', 'A4:83:E7:52:0C:1D', '10.0.4.35', '2 hours ago', 0.6, 4),
     device('Living room TV', 'TV', '70:2A:D5:9B:66:02', '10.0.4.58', 'Yesterday', 0.3, 9),
     device('Unknown device', 'Unknown', 'DA:41:6F:03:BE:77', '10.0.4.90', 'Now', 0.12, 6),
-  ], { period: 'month', amount: 100 }),
+  ], { period: 'month', amount: 18 }),
   makeUser('u2', 'Ravi Kumar', 'ravi@example.com', 41, [
     device('Ravi’s phone', 'Phone', '58:CB:52:77:31:AF', '10.0.4.22', 'Now', 0.8, 1.6),
     device('Tablet', 'Tablet', '8C:85:90:1E:D4:60', '10.0.4.41', '3 days ago', 0.25, 3),
@@ -40,6 +40,8 @@ const users = [
     device('Laptop', 'Laptop', 'F0:18:98:2C:7A:13', '10.0.4.77', '10 minutes ago', 0.7, 3),
   ], { period: 'unlimited', amount: 0 }),
 ];
+
+users[0].devices[3].isNew = true;
 
 // ---------- Quota periods ----------
 const PERIODS = [['day', 'Per day'], ['week', 'Per week'], ['month', 'Per month'], ['year', 'Per year'], ['custom', 'Selected period'], ['unlimited', 'Unlimited']];
@@ -57,6 +59,42 @@ function windowOf(quota) {
 }
 const between = (sessions, from, to) => sessions.filter((s) => s.date >= from && s.date <= to);
 const total = (sessions) => sessions.reduce((sum, s) => sum + s.mb, 0);
+
+const parse = (s) => new Date(`${s}T00:00`);
+/** Whole days from one date to another, unaffected by clock changes. */
+const daysBetween = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+const niceDate = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+
+/** The last day of the period that is running now. */
+function endOf(quota) {
+  switch (quota.period) {
+    case 'week': return day(((TODAY.getDay() + 6) % 7) - 6);
+    case 'month': return new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 0);
+    case 'year': return new Date(TODAY.getFullYear(), 11, 31);
+    case 'custom': return parse(quota.to);
+    default: return TODAY;
+  }
+}
+
+/**
+ * Projects the average daily use so far to the end of the period. Returns null
+ * where that says nothing: no limit, a daily limit, a period that is not
+ * running, or an allowance already used up.
+ */
+function forecast(user) {
+  const { w, used, limit } = usageSummary(user);
+  if (limit === null || user.quota.period === 'day' || used >= limit) return null;
+  const from = parse(w.from);
+  const end = endOf(user.quota);
+  if (TODAY < from || TODAY > end) return null;
+  const rate = used / (daysBetween(from, TODAY) + 1);
+  if (!rate) return null;
+  const left = daysBetween(TODAY, end);
+  const days = Math.ceil((limit - used) / rate);
+  return days <= left
+    ? { runsOut: day(-days), early: left - days, rate }
+    : { expected: used + rate * left, end, rate };
+}
 
 // ---------- Rendering ----------
 const app = document.querySelector('#app');
@@ -77,7 +115,9 @@ const tile = (label, value) => el('div', { class: 'tile' }, el('span', {}, label
 function usageSummary(user) {
   const w = windowOf(user.quota);
   const used = total(between(user.sessions, w.from, w.to));
-  const limit = user.quota.period === 'unlimited' ? null : user.quota.amount * 1024;
+  // Approved extra data counts only in the period it was granted for.
+  const extra = user.extra?.period === `${w.from}/${w.to}` ? user.extra.gb : 0;
+  const limit = user.quota.period === 'unlimited' ? null : (user.quota.amount + extra) * 1024;
   return { w, used, limit };
 }
 
@@ -96,6 +136,15 @@ function quotaCard(user) {
       parts.push(el('su-notification', { status: share >= 1 ? 'error' : 'warning', heading: share >= 1 ? 'Allowance used up' : 'Close to the allowance' }));
     }
   }
+  const f = forecast(user);
+  if (f) {
+    const early = f.early === 0 ? 'on the last day' : `${f.early} ${f.early === 1 ? 'day' : 'days'} early`;
+    parts.push(el('su-notification', f.runsOut
+      ? { status: 'warning', heading: `At this rate the data runs out on ${niceDate(f.runsOut)}, ${early}` }
+      : { status: 'info', heading: `On track: about ${gb(f.expected)} of ${gb(limit)} by ${niceDate(f.end)}` },
+    `Based on an average of ${gb(f.rate)} a day.`));
+  }
+  if (limit !== null) parts.push(requestArea(user));
   if (role === 'admin') parts.push(el('h2', { style: 'margin-top:16px' }, 'Change allowance'), quotaForm(user));
   return card('Quota', ...parts);
 }
@@ -117,6 +166,7 @@ function quotaForm(user) {
     if (draft.period !== 'unlimited' && !(draft.amount > 0)) return toast('Enter an allowance above 0 GB', { status: 'error' });
     if (draft.period === 'custom' && !draft.from) return toast('Choose the first and last day', { status: 'error' });
     user.quota = draft;
+    user.extra = null;
     render();
     toast(`Allowance saved for ${user.name}`, { status: 'success' });
   });
@@ -136,10 +186,11 @@ function devicesCard(user) {
     list.append(el('li', {},
       el('div', {},
         el('strong', {}, `${d.name} `),
+        d.isNew ? el('su-tag', { status: 'warning' }, 'New') : null,
         el('su-tag', { status: d.blocked ? 'error' : d.seen === 'Now' ? 'success' : null }, d.blocked ? 'Blocked' : d.seen === 'Now' ? 'Online' : 'Offline'),
         el('div', { class: 'meta' }, `${d.kind} · ${d.mac} · ${d.ip}`),
         el('div', { class: 'meta' }, `Last seen: ${d.blocked ? 'blocked just now' : d.seen} · ${gb(mine)} ${w.label}`)),
-      button,
+      el('div', { class: 'row' }, renameButton(d), button),
       el('su-progress', { label: `${used ? Math.round((mine / used) * 100) : 0}% of usage`, value: used ? mine / used : 0 })));
   });
   return card('Devices using this quota', list);
@@ -189,18 +240,127 @@ function askToBlock(user, d) {
 }
 function setBlocked(user, d, blocked) {
   d.blocked = blocked;
+  if (blocked) d.isNew = false;
   render();
   toast(`${d.name} ${blocked ? 'blocked' : 'unblocked'}`, { status: blocked ? 'warning' : 'success' });
 }
 document.querySelector('#confirm-no').addEventListener('click', () => dialog.close());
 document.querySelector('#confirm-yes').addEventListener('click', () => { dialog.close(); setBlocked(...pending, true); });
 
+// ---------- New devices ----------
+function newDeviceAlerts(user) {
+  return user.devices.filter((d) => d.isNew).map((d) => {
+    const allow = el('su-button', { kind: 'secondary', label: `Allow ${d.name}` }, 'Allow');
+    const block = el('su-button', { label: `Block new device ${d.name}` }, 'Block');
+    allow.addEventListener('click', () => {
+      d.isNew = false;
+      render();
+      toast(`${d.name} allowed`, { status: 'success' });
+    });
+    block.addEventListener('click', () => askToBlock(user, d));
+    return el('su-notification', { status: 'warning', heading: `A new device joined: ${d.name}` },
+      el('div', {}, `${d.mac} · ${d.ip}. Block it if you don’t recognise it.`),
+      el('div', { class: 'row' }, allow, block));
+  });
+}
+
+// ---------- Renaming ----------
+const renameDialog = document.querySelector('#rename');
+const nameField = document.querySelector('#rename-name');
+let renaming = null;
+function renameButton(d) {
+  const button = el('su-button', { kind: 'ghost', label: `Rename ${d.name}` }, 'Rename');
+  button.addEventListener('click', () => {
+    renaming = d;
+    nameField.removeAttribute('error');
+    nameField.value = d.name;
+    renameDialog.show();
+  });
+  return button;
+}
+function saveName() {
+  const name = nameField.value.trim();
+  if (!name || name.length > 40) return nameField.setAttribute('error', 'Enter a name of 1 to 40 characters');
+  renaming.name = name;
+  // Naming a device is a sign that it is recognised.
+  renaming.isNew = false;
+  renameDialog.close();
+  render();
+  toast(`Renamed to ${name}`, { status: 'success' });
+}
+document.querySelector('#rename-save').addEventListener('click', saveName);
+document.querySelector('#rename-cancel').addEventListener('click', () => renameDialog.close());
+nameField.addEventListener('keydown', (e) => e.key === 'Enter' && saveName());
+
+// ---------- Requests for more data ----------
+const requestDialog = document.querySelector('#request');
+const requestAmount = document.querySelector('#request-amount');
+const requestReason = document.querySelector('#request-reason');
+let requester = null;
+function answer(user, approve) {
+  const { w } = usageSummary(user);
+  const period = `${w.from}/${w.to}`;
+  if (approve) {
+    const before = user.extra?.period === period ? user.extra.gb : 0;
+    user.extra = { period, gb: before + user.request.gb };
+  }
+  user.answer = `${approve ? 'Approved' : 'Declined'}: your request for ${user.request.gb} GB`;
+  user.approved = approve;
+  user.request = null;
+  render();
+  toast(`Request ${approve ? 'approved' : 'declined'}`, { status: approve ? 'success' : 'info' });
+}
+function requestArea(user) {
+  const box = el('div', { class: 'request' });
+  if (user.request) {
+    const { gb: amount, reason } = user.request;
+    const buttons = el('div', { class: 'row' });
+    if (role === 'admin') {
+      const approve = el('su-button', {}, 'Approve');
+      const decline = el('su-button', { kind: 'secondary' }, 'Decline');
+      approve.addEventListener('click', () => answer(user, true));
+      decline.addEventListener('click', () => answer(user, false));
+      buttons.append(decline, approve);
+    } else {
+      const cancel = el('su-button', { kind: 'ghost' }, 'Cancel request');
+      cancel.addEventListener('click', () => { user.request = null; render(); });
+      buttons.append(cancel);
+    }
+    box.append(el('su-notification', { status: 'info', heading: `${amount} GB more requested, waiting for the admin` },
+      reason ? el('div', {}, `Reason: ${reason}`) : null, buttons));
+    return box;
+  }
+  if (user.answer && role === 'user') box.append(el('su-notification', { status: user.approved ? 'success' : 'warning', heading: user.answer }));
+  if (role === 'user') {
+    const ask = el('su-button', { kind: 'tertiary' }, 'Request more data');
+    ask.addEventListener('click', () => {
+      requester = user;
+      requestAmount.removeAttribute('error');
+      requestAmount.value = '5';
+      requestReason.value = '';
+      requestDialog.show();
+    });
+    box.append(ask);
+  }
+  return box;
+}
+document.querySelector('#request-send').addEventListener('click', () => {
+  const amount = Number(requestAmount.value);
+  if (!(amount > 0 && amount <= 1000)) return requestAmount.setAttribute('error', 'Enter between 1 and 1000 GB');
+  requester.request = { gb: amount, reason: requestReason.value.trim() };
+  requester.answer = null;
+  requestDialog.close();
+  render();
+  toast('Request sent', { status: 'success' });
+});
+document.querySelector('#request-cancel').addEventListener('click', () => requestDialog.close());
+
 // ---------- Pages ----------
 function userPage(user) {
   header.setAttribute('heading', user.name);
   header.setAttribute('subtitle', `${user.email} · Wi-Fi usage and devices`);
   const back = role === 'admin' ? el('su-link', { href: '#' }, '‹ All users') : null;
-  return [back, quotaCard(user), devicesCard(user), historyCard(user)];
+  return [back, ...newDeviceAlerts(user), quotaCard(user), devicesCard(user), historyCard(user)];
 }
 function dashboard() {
   header.setAttribute('heading', 'Dashboard');
@@ -210,7 +370,7 @@ function dashboard() {
     const { w, used, limit } = usageSummary(user);
     const item = el('su-list-item', {
       clickable: '', heading: user.name,
-      detail: `${gb(used)} ${w.label} · ${limit === null ? 'Unlimited' : `of ${gb(limit)}`} · ${user.devices.length} devices`,
+      detail: `${gb(used)} ${w.label} · ${limit === null ? 'Unlimited' : `of ${gb(limit)}`} · ${user.devices.length} devices${user.request ? ` · asks for ${user.request.gb} GB` : ''}`,
     });
     item.addEventListener('click', () => (location.hash = user.id));
     list.append(el('li', {}, item));

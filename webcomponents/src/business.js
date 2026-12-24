@@ -44,7 +44,7 @@ export function applyView(rows, settings) {
  */
 class ViewSettings extends Dialog {
   static styles = `${Dialog.styles} dialog { max-height: 85vh; } fieldset { border: 0; margin: 0 0 12px; padding: 0; } legend { font-size: 1.25rem; font-weight: 600; }
-    label { cursor: pointer; } footer button { border-color: var(--su-border-strong); } footer .apply { background: var(--su-accent); border-color: var(--su-accent); color: var(--su-on-accent); }`;
+    label { cursor: pointer; } .foot button { border-color: var(--su-border-strong); } .foot .apply { background: var(--su-accent); border-color: var(--su-accent); color: var(--su-on-accent); }`;
   get value() {
     return (this._value ??= empty());
   }
@@ -56,13 +56,13 @@ class ViewSettings extends Dialog {
     const radios = (name, legend, none, options, chosen) => options.length ? `<fieldset><legend>${legend}</legend>${[['', none], ...options].map(([k, l]) =>
       `<label class="row"><input type="radio" name="${name}" data-key="${name}${esc(k)}" value="${esc(k)}" ${k === chosen ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}` : '';
     const sorts = json(this, 'sorts', []);
-    return `<dialog aria-label="View settings"><header><h2>View settings</h2></header>
+    return `<dialog aria-label="View settings"><div class="head"><h2>View settings</h2></div>
       ${radios('sortBy', 'Sort by', 'Original order', sorts, d.sortBy)}
       ${sorts.length ? `<label class="row"><input type="checkbox" data-key="desc" data-desc ${d.descending ? 'checked' : ''} ${d.sortBy ? '' : 'disabled'}><span>Descending</span></label></fieldset>` : ''}
       ${radios('groupBy', 'Group by', 'No grouping', json(this, 'groups', []), d.groupBy)}${json(this, 'groups', []).length ? '</fieldset>' : ''}
       ${json(this, 'filters', []).map((f) => `<fieldset><legend>Filter by ${esc(f.label)}</legend>${f.values.map((v) =>
         `<label class="row"><input type="checkbox" data-key="f${esc(f.key)}:${esc(v)}" data-filter="${esc(f.key)}" value="${esc(v)}" ${d.filters[f.key]?.includes(v) ? 'checked' : ''}><span>${esc(v)}</span></label>`).join('')}</fieldset>`).join('')}
-      <footer><button type="button" data-key="reset" class="reset">Reset</button><button type="button" data-key="cancel" class="cancel">Cancel</button><button type="button" data-key="apply" class="apply">Apply</button></footer></dialog>`;
+      <div class="foot"><button type="button" data-key="reset" class="reset">Reset</button><button type="button" data-key="cancel" class="cancel">Cancel</button><button type="button" data-key="apply" class="apply">Apply</button></div></dialog>`;
   }
   wire() {
     const d = this.$('dialog');

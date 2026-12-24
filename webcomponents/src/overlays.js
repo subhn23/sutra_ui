@@ -114,12 +114,12 @@ define('su-tooltip', Tooltip, ['message']);
 export class Dialog extends SuElement {
   static styles = `dialog { color: var(--su-text); background: var(--su-layer); border: 1px solid var(--su-border-strong); padding: 24px; width: min(480px, calc(100vw - 32px)); }
     dialog::backdrop { background: color-mix(in srgb, var(--su-background) 72%, transparent); }
-    header { display: flex; justify-content: space-between; align-items: center; } h2 { margin: 0; font-size: 1.75rem; font-weight: 400; }
-    footer { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-top: 24px; }`;
+    .head { display: flex; justify-content: space-between; align-items: center; } h2 { margin: 0; font-size: 1.75rem; font-weight: 400; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-top: 24px; }`;
   render() {
     const heading = esc(this.getAttribute('heading'));
-    return `<dialog aria-label="${heading}"><header><h2>${heading}</h2><button type="button" class="quiet" aria-label="Close">×</button></header>
-      <slot></slot><footer><slot name="actions"></slot></footer></dialog>`;
+    return `<dialog aria-label="${heading}"><div class="head"><h2>${heading}</h2><button type="button" class="quiet" aria-label="Close">×</button></div>
+      <slot></slot><div class="foot"><slot name="actions"></slot></div></dialog>`;
   }
   wire() {
     const d = this.$('dialog');
