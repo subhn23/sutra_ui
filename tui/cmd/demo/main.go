@@ -15,6 +15,7 @@ type model struct {
 	nav     *sutra.Scaffold
 	pages   []*sutra.Form
 	picker  *sutra.Picker
+	upload  *sutra.FileUpload
 	width   int
 	quit    bool
 }
@@ -22,9 +23,12 @@ type model struct {
 func newModel() *model {
 	m := &model{
 		palette: sutra.Dark,
-		nav:     &sutra.Scaffold{Destinations: []string{"Controls", "Inputs", "Data", "Calendar"}},
+		nav:     &sutra.Scaffold{Destinations: []string{"Controls", "Inputs", "Data", "Calendar", "Files", "Forms"}},
 		width:   80,
 	}
+	upload := &sutra.FileUpload{Label: "Attachments"}
+	m.upload = upload
+	name := &sutra.Input{Label: "Name"}
 	m.pages = []*sutra.Form{
 		{Widgets: []sutra.Widget{
 			&sutra.Button{Label: "Save"},
@@ -57,6 +61,29 @@ func newModel() *model {
 				{Title: "Standup", Start: time.Now(), End: time.Now().Add(time.Hour)},
 			}},
 		}},
+		{Widgets: []sutra.Widget{
+			upload,
+			&sutra.DateRange{Cursor: time.Now()},
+			&sutra.TreeTable{Columns: []sutra.GridColumn{
+				{Title: "Account", Width: 24, Sortable: true},
+				{Title: "Total", Width: 10, Numeric: true, Sortable: true},
+			}, Rows: []*sutra.TreeRow{
+				{Cells: []string{"Assets", "30"}, Open: true, Children: []*sutra.TreeRow{{Cells: []string{"Cash", "20"}}}},
+				{Cells: []string{"Debts", "5"}},
+			}},
+		}},
+		{Widgets: []sutra.Widget{
+			&sutra.ValueHelp{Label: "Supplier", Columns: []string{"Code", "Name"}, Rows: [][]string{{"S01", "Acme"}, {"S02", "Bharat"}}},
+			&sutra.Wizard{Steps: []sutra.WizardStep{
+				{Title: "Account", Content: name, Validate: func() string {
+					if name.Value == "" {
+						return "Name is required"
+					}
+					return ""
+				}},
+				{Title: "Confirm", Content: &sutra.Checkbox{Label: "I agree"}},
+			}},
+		}},
 	}
 	m.picker = &sutra.Picker{Commands: []sutra.Command{
 		{Label: "Light theme", Run: func() { m.palette = sutra.Light }},
@@ -75,6 +102,11 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.BackgroundColorMsg:
 		if !msg.IsDark() {
 			m.palette = sutra.Light
+		}
+	case tea.PasteMsg:
+		// A file dropped onto the terminal arrives as a paste of its path.
+		if m.nav.Selected == 4 {
+			m.upload.Add(msg.Content)
 		}
 	case tea.KeyPressMsg:
 		switch {

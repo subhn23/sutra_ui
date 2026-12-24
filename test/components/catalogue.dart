@@ -144,6 +144,64 @@ Map<String, Widget> catalogue() => {
   'event_calendar_month': _calendar(SuCalendarView.month),
   'event_calendar_week': _calendar(SuCalendarView.week),
   'event_calendar_day': _calendar(SuCalendarView.day),
+  'date_range_picker': SuDateRangePicker(
+    label: 'Stay',
+    value: SuDateRange(DateTime(2026, 12, 24), DateTime(2026, 12, 28)),
+    firstDate: DateTime(2026),
+    lastDate: DateTime(2027, 12, 31),
+    onChanged: (_) {},
+  ),
+  'file_upload': SuFileUpload(
+    label: 'Attachments',
+    hint: 'PDF up to 5 MB',
+    onBrowse: () {},
+    onRemove: (_) {},
+    onRetry: (_) {},
+    files: const [
+      SuUploadFile(id: 'a', name: 'report.pdf', bytes: 1536, progress: 0.4),
+      SuUploadFile(id: 'b', name: 'big.pdf', bytes: 9000000, error: 'Too big'),
+    ],
+  ),
+  'tree_table': SuTreeTable<(String, int)>(
+    initiallyExpanded: const {('Assets', 30)},
+    columns: [
+      SuColumn(title: 'Account', text: (r) => r.$1, sortBy: (r) => r.$1),
+      SuColumn(title: 'Total', text: (r) => '${r.$2}', numeric: true),
+    ],
+    rows: const [
+      SuTreeRow(('Assets', 30), children: [SuTreeRow(('Cash', 30))]),
+    ],
+  ),
+  'empty_state': SuEmptyState(
+    title: 'No invoices yet',
+    message: 'Invoices you create appear here.',
+    actions: [SuButton(label: 'New invoice', onPressed: () {})],
+  ),
+  'view_settings': const SuViewSettingsDialog(
+    value: SuViewSettings(sortBy: 'name'),
+    sorts: [SuViewField('name', 'Name')],
+    groups: [SuViewField('kind', 'Kind')],
+    filters: [
+      SuViewField('kind', 'Kind', values: ['Login', 'Card']),
+    ],
+  ),
+  'wizard': SuWizard(
+    onFinish: () {},
+    steps: const [
+      SuWizardStep(
+        title: 'Account',
+        content: SuTextField(label: 'Name'),
+      ),
+      SuWizardStep(title: 'Confirm', content: Text('Ready')),
+    ],
+  ),
+  'value_help': SuValueHelp<(String, String)>(
+    label: 'Supplier',
+    keyOf: (r) => r.$1,
+    value: const ('S01', 'Acme'),
+    onChanged: (_) {},
+    columns: [SuColumn(title: 'Name', text: (r) => r.$2)],
+  ),
 };
 
 Widget _calendar(SuCalendarView view) => SuEventCalendar(

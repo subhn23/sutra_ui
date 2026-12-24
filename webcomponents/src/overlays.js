@@ -111,7 +111,7 @@ class Tooltip extends SuElement {
 define('su-tooltip', Tooltip, ['message']);
 
 /** A modal built on <dialog>, which traps focus and handles Escape. */
-class Dialog extends SuElement {
+export class Dialog extends SuElement {
   static styles = `dialog { color: var(--su-text); background: var(--su-layer); border: 1px solid var(--su-border-strong); padding: 24px; width: min(480px, calc(100vw - 32px)); }
     dialog::backdrop { background: color-mix(in srgb, var(--su-background) 72%, transparent); }
     header { display: flex; justify-content: space-between; align-items: center; } h2 { margin: 0; font-size: 1.75rem; font-weight: 400; }

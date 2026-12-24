@@ -165,7 +165,7 @@ const widgetMap = <WidgetMapEntry>[
     'Feedback',
     'ShowDateRangePicker',
     _a,
-    sutra: 'Two SuDatePicker fields',
+    sutra: 'SuDateRangePicker',
   ),
   // Navigation
   WidgetMapEntry('Navigation', 'Scaffold', _a, sutra: 'SuAdaptiveScaffold'),
