@@ -22,10 +22,41 @@
 - [ ] Still planned (see gallery Widget map): menu, bottom sheet, app bar, search field, combo box, date/time pickers, stepper, range slider, form, selectable chips, reorderable list, scrollbar, pull-to-refresh
 - [ ] Command palette (Cmd/Ctrl+K)
 - [ ] Keyboard focus ring audit and tab-order tests
-- [ ] Text scale (200%) and RTL tests
+- [ ] Text scale (200%) tests for the remaining components (segmented and button are covered)
+- [ ] RTL tests
 - [ ] Density option (comfortable / compact) for desktop
 - [x] Accent colour: `SuApp(accent:)`, contrast-safe derivation, 8 presets, `SuAccentPicker` with custom hex/HSB
 - [ ] Theme overrides: font family
 - [ ] Reduced-motion support
 - [ ] Decide final visual direction after reviewing reference designs
 - [ ] Publish (pub.dev or git dependency) and version it
+
+## Gaps vs Material 3 and Fluent 2 (checked 2026-12-24)
+Items not already listed above. Sources: Flutter's Material widget catalog and
+the Fluent 2 React component index; neither is guaranteed to be complete.
+
+### Navigation and structure
+- [ ] Breadcrumb
+- [ ] Link
+- [ ] Toolbar
+- [ ] Tree
+- [ ] Overlay drawer / side sheet (the permanent sidebar does not cover this)
+
+### Inputs
+- [ ] Field wrapper (shared label, helper, error for any control) and info label
+- [ ] Spin button (number input)
+- [ ] Tag picker (multi-select)
+- [ ] Rating
+- [ ] Colour picker as a standalone component (today only inside `SuAccentPicker`)
+- [ ] Calendar (base for the date picker)
+
+### Display and feedback
+- [ ] Popover and teaching popover
+- [ ] Skeleton loader
+- [ ] Avatar group
+- [ ] Persona (avatar with name and details)
+- [ ] Image (loading and error states)
+- [ ] Carousel
+
+### Decide whether to offer
+- [ ] Split button and button group (not in the fetched lists; verify first)
