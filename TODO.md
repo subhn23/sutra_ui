@@ -17,46 +17,31 @@
 - [ ] Decide final palette/accent after reviewing on real devices (current: blue 0F62FE on gray layers)
 - [ ] Gallery: add a page per new component as they land, and a keyboard-focus demo
 - [ ] Gallery: web deployment (GitHub Pages) so the design can be reviewed from a link
-- [ ] Golden tests for each component
 - [x] Text field, checkbox, radio, dropdown, icon button, dialog, toast, list tile, tag, badge, tooltip, tabs, progress bar, spinner, notification, accordion, data table, avatar
-- [ ] Still planned (see gallery Widget map): menu, bottom sheet, app bar, search field, combo box, date/time pickers, stepper, range slider, form, selectable chips, reorderable list, scrollbar, pull-to-refresh
-- [ ] Command palette (Cmd/Ctrl+K)
+- [x] Menu, bottom sheet, page header, search field, combo box, date/time pickers, stepper, range slider, form, chips, reorderable list, scrollbar, pull-to-refresh, command palette
 - [ ] Keyboard focus ring audit and tab-order tests
-- [ ] Text scale (200%) tests for the remaining components (segmented and button are covered)
-- [ ] RTL tests
+- [x] Golden tests (macOS only), 200% text, RTL and accessibility sweeps for the components added on 2026-12-24
+- [ ] Extend those sweeps to the older components
+- [ ] Date range picker, collapsing page header
+- [ ] Localisation (dates and built-in labels are English only)
 - [ ] Density option (comfortable / compact) for desktop
 - [x] Accent colour: `SuApp(accent:)`, contrast-safe derivation, 8 presets, `SuAccentPicker` with custom hex/HSB
 - [ ] Theme overrides: font family
-- [ ] Reduced-motion support
+- [ ] Reduced-motion support for progress bar and spinner
 - [ ] Decide final visual direction after reviewing reference designs
 - [ ] Publish (pub.dev or git dependency) and version it
 
 ## Gaps vs Material 3 and Fluent 2 (checked 2026-12-24)
-Items not already listed above. Sources: Flutter's Material widget catalog and
-the Fluent 2 React component index; neither is guaranteed to be complete.
-
-### Navigation and structure
-- [ ] Breadcrumb
-- [ ] Link
-- [ ] Toolbar
-- [ ] Tree
-- [ ] Overlay drawer / side sheet (the permanent sidebar does not cover this)
-
-### Inputs
-- [ ] Field wrapper (shared label, helper, error for any control) and info label
-- [ ] Spin button (number input)
-- [ ] Tag picker (multi-select)
-- [ ] Rating
-- [ ] Colour picker as a standalone component (today only inside `SuAccentPicker`)
-- [ ] Calendar (base for the date picker)
-
-### Display and feedback
-- [ ] Popover and teaching popover
-- [ ] Skeleton loader
-- [ ] Avatar group
-- [ ] Persona (avatar with name and details)
-- [ ] Image (loading and error states)
-- [ ] Carousel
-
-### Decide whether to offer
+- [x] Breadcrumb, link, toolbar, tree, overlay drawer
+- [x] Field wrapper and info label, spin button, tag picker, rating, colour picker, calendar
+- [x] Popover, teaching popover, skeleton, avatar group, persona, image, carousel
 - [ ] Split button and button group (not in the fetched lists; verify first)
+
+## Web components and TUI (added 2026-12-24)
+- [x] HTML custom elements in `webcomponents/`, tokens generated from Dart
+- [x] Bubble Tea v2 library in `tui/` with guidelines
+- [ ] Web: screen reader pass by hand, and test in Firefox and Safari
+- [ ] Web: own pop-ups for date, time and combo box; accent derivation
+- [ ] TUI: try in several real terminals; mouse support
+- [ ] Publish the npm package and tag the Go module
+

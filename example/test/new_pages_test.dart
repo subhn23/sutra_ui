@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sutra_gallery/gallery_app.dart';
+import 'package:sutra_gallery/pages/components_page.dart';
 import 'package:sutra_gallery/pages/page_frame.dart';
 import 'package:sutra_gallery/widget_map.dart';
 import 'package:sutra_ui/sutra_ui.dart';
@@ -182,5 +183,27 @@ void main() {
       expect(find.text('FloatingActionButton'), findsOneWidget);
       expect(find.text('ElevatedButton'), findsNothing);
     });
+  });
+
+  group('Components', () {
+    for (final size in const [Size(360, 740), Size(1280, 900)]) {
+      testWidgets('every example renders at ${size.width}', (t) async {
+        await _pump(t, size: size);
+        await _go(t, 'Components');
+        final list = find
+            .descendant(
+              of: find.byType(ComponentsPage),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        await t.scrollUntilVisible(
+          find.text('paginated table'),
+          400,
+          scrollable: list,
+          maxScrolls: 100,
+        );
+        expect(t.takeException(), isNull);
+      });
+    }
   });
 }

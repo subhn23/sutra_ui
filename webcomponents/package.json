@@ -1,0 +1,23 @@
+{
+  "name": "sutra-ui-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./sutra.css": "./src/sutra.css"
+  },
+  "files": [
+    "src",
+    "fonts"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node ../tool/gen_tokens.mjs --check && playwright test",
+    "start": "node test/server.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
+}
