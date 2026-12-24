@@ -172,6 +172,36 @@ Map<String, Widget> componentExamples() => {
       SuTreeRow(('Assets', 30), children: [SuTreeRow(('Cash', 30))]),
     ],
   ),
+  'empty_state': SuEmptyState(
+    title: 'No invoices yet',
+    message: 'Invoices you create appear here.',
+    actions: [SuButton(label: 'New invoice', onPressed: () {})],
+  ),
+  'view_settings': const SuViewSettingsDialog(
+    value: SuViewSettings(sortBy: 'name'),
+    sorts: [SuViewField('name', 'Name')],
+    groups: [SuViewField('kind', 'Kind')],
+    filters: [
+      SuViewField('kind', 'Kind', values: ['Login', 'Card']),
+    ],
+  ),
+  'wizard': SuWizard(
+    onFinish: () {},
+    steps: const [
+      SuWizardStep(
+        title: 'Account',
+        content: SuTextField(label: 'Name'),
+      ),
+      SuWizardStep(title: 'Confirm', content: Text('Ready')),
+    ],
+  ),
+  'value_help': SuValueHelp<(String, String)>(
+    label: 'Supplier',
+    keyOf: (r) => r.$1,
+    value: const ('S01', 'Acme'),
+    onChanged: (_) {},
+    columns: [SuColumn(title: 'Name', text: (r) => r.$2)],
+  ),
 };
 
 Widget _calendar(SuCalendarView view) => SuEventCalendar(

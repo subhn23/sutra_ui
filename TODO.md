@@ -55,3 +55,11 @@
 - [ ] Event calendar: drag to move and resize, recurring events, all-day events spanning a row
 - [ ] Search select: keep the list on screen near the bottom edge
 
+## From SAP's UI5 components (listed 2026-12-24)
+- [x] Empty state, view settings dialog, wizard, value help (all three editions)
+- [ ] Multi-value input, date and time picker, split and toggle buttons, busy overlay
+- [ ] Shell bar, grouped side navigation, notification centre, user menu and settings
+- [ ] Three-column layout, timeline
+- [ ] List Report and Object Page templates
+- [ ] Value help: multiple selection
+
