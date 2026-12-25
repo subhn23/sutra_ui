@@ -60,6 +60,11 @@ test('attribute text is never parsed as markup', async ({ page }) => {
   expect(await page.evaluate(() => window.pwned)).toBeUndefined();
 });
 
+test('a button can have a longer accessible name than its text', async ({ page }) => {
+  await mount(page, `<su-button label="Block Laptop">Block</su-button>`);
+  await expect(page.getByRole('button', { name: 'Block Laptop' })).toBeVisible();
+});
+
 test('spin button stays in range', async ({ page }) => {
   await mount(page, `<su-spin-button label="Qty" value="2" max="3"></su-spin-button>`);
   const up = page.getByRole('button', { name: 'Increase Qty' });
