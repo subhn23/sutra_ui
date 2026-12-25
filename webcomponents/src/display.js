@@ -4,12 +4,12 @@ const TONE = { info: 'accent', success: 'positive', warning: 'notice', error: 'n
 const tone = (el) => TONE[el.getAttribute('status')] ?? 'accent';
 
 class Card extends SuElement {
-  static styles = `:host { background: var(--su-layer); border: 1px solid var(--su-border); padding: 24px; }`;
+  static styles = `:host { background: var(--su-layer); border: var(--su-line, 1px) solid var(--su-frame, var(--su-border)); padding: 24px; border-radius: var(--su-radius, 0); box-shadow: var(--su-shadow, none); }`;
 }
 define('su-card', Card);
 
 class Notification extends SuElement {
-  static styles = `.box { display: flex; gap: 12px; padding: 12px 8px 12px 16px; background: var(--su-layer-raised); border-inline-start: 4px solid; }
+  static styles = `.box { display: flex; gap: 12px; padding: 12px 8px 12px 16px; background: var(--su-layer-raised); border-inline-start: 4px solid; border-radius: var(--su-radius-control, 0); }
     .body { flex: 1; } strong { display: block; }`;
   render() {
     const status = this.getAttribute('status') ?? 'info';
@@ -73,7 +73,7 @@ class Meter extends SuElement {
 define('su-meter', Meter, ['label', 'segments', 'filled', 'status']);
 
 class Tag extends SuElement {
-  static styles = `:host { display: inline-block; font-size: .75rem; padding: 2px 8px; border: 1px solid var(--su-border); background: var(--su-layer); }
+  static styles = `:host { display: inline-block; font-size: .75rem; padding: 2px 8px; border: var(--su-line, 1px) solid var(--su-frame, var(--su-border)); background: var(--su-layer); border-radius: var(--su-radius-control, 0); }
     :host([status=info]) { border-color: var(--su-accent); color: var(--su-accent-text); }
     :host([status=success]) { border-color: var(--su-positive); color: var(--su-positive); }
     :host([status=warning]) { border-color: var(--su-notice); color: var(--su-notice); }

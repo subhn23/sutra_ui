@@ -11,11 +11,22 @@
   </style>
 </head>
 <body>
+  <nav style="display: flex; gap: 16px; padding: 16px 24px 0">
+    <label>Design <select data-attr="style"><option>sharp</option><option>retro</option></select></label>
+    <label>Theme <select data-attr="theme"><option value="">system</option><option>light</option><option>dark</option></select></label>
+  </nav>
   <main></main>
   <script type="module">
     import './src/index.js';
     import { examples } from './test/examples.js';
     const main = document.querySelector('main');
+    for (const select of document.querySelectorAll('nav select')) {
+      select.onchange = () => {
+        const root = document.documentElement.dataset;
+        if (select.value) root[select.dataset.attr] = select.value;
+        else delete root[select.dataset.attr];
+      };
+    }
     for (const [name, html] of Object.entries(examples)) {
       const section = document.createElement('section');
       section.innerHTML = `<h2>${name}</h2>${html}`;

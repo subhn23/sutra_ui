@@ -5,19 +5,24 @@ sheet.replaceSync(`
   :host { display: block; font-family: var(--su-font, 'IBM Plex Sans', system-ui, sans-serif);
           color: var(--su-text); font-size: 1rem; line-height: 1.5; }
   :host([hidden]) { display: none; }
-  * { box-sizing: border-box; border-radius: 0 !important; box-shadow: none !important; }
+  * { box-sizing: border-box; border-radius: 0; box-shadow: none; }
+  h1, h2, legend { font-family: var(--su-font-heading, inherit); }
   button, input, select, textarea { font: inherit; color: inherit; margin: 0; min-width: 0; max-width: 100%; }
   button { min-width: 48px; min-height: 48px; padding: 0 16px; border: 1px solid transparent;
-           background: transparent; cursor: pointer; text-align: start; }
+           background: transparent; cursor: pointer; text-align: start; border-radius: var(--su-radius-control, 0);
+           font-family: var(--su-font-control, inherit); }
   button:disabled { cursor: default; color: var(--su-border-strong); }
   button.quiet:hover:not(:disabled), .row:hover { background: var(--su-layer-raised); }
   :focus-visible { outline: 2px solid var(--su-focus); outline-offset: -2px; }
   input:not([type=checkbox], [type=radio], [type=range]), select, textarea {
     width: 100%; min-height: 48px; padding: 8px 16px; background: var(--su-layer-raised);
-    border: 0; border-bottom: 1px solid var(--su-border-strong); }
+    border: 0; border-bottom: 1px solid var(--su-border-strong); border-radius: var(--su-radius-control, 0);
+    border: var(--su-field-border, 0); border-bottom: var(--su-field-border, 1px solid var(--su-border-strong)); }
   /* Native radios, checkboxes and ranges are round, so they are redrawn. */
   input[type=checkbox], input[type=radio] { appearance: none; flex: none; display: inline-grid; place-content: center;
     width: 20px; height: 20px; border: 2px solid var(--su-border-strong); background: transparent; }
+  input[type=checkbox] { border-radius: var(--su-radius-check, 0); }
+  input[type=radio], input[type=radio]::before { border-radius: var(--su-radius-radio, 0); }
   input[type=checkbox]:checked { border-color: var(--su-accent); background: var(--su-accent); }
   input[type=checkbox]:checked::before { content: '✓'; color: var(--su-on-accent); font-size: 14px; line-height: 1; }
   input[type=radio]:checked { border-color: var(--su-accent); }
@@ -30,7 +35,7 @@ sheet.replaceSync(`
   .caption { font-size: .75rem; color: var(--su-text-subtle); }
   .error { font-size: .75rem; color: var(--su-negative); }
   .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px; }
-  .panel { background: var(--su-layer); border: 1px solid var(--su-border-strong); }
+  .panel { background: var(--su-layer); border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); border-radius: var(--su-radius, 0); box-shadow: var(--su-shadow, none); }
   .inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

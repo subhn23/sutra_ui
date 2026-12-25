@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import 'tokens.dart';
@@ -130,20 +132,25 @@ Color _atLeastLuminance(Color seed, double target) {
 /// The accent family (fill, text, focus) for [seed], tuned per brightness so
 /// that every pairing keeps WCAG contrast. Only the lightness of the seed is
 /// ever changed; its hue is kept.
-SuColors resolveAccent(Color seed, Brightness brightness) {
-  final base = brightness == Brightness.dark ? SuColors.dark : SuColors.light;
+SuColors resolveAccent(Color seed, Brightness brightness, {SuColors? base}) {
+  base ??= brightness == Brightness.dark ? SuColors.dark : SuColors.light;
   final Color fill;
   final Color text;
   final Color focus;
   if (brightness == Brightness.dark) {
     // White text on the fill needs luminance <= ~0.18; as a graphic on the
-    // #262626 layer it needs >= ~0.16. Aim for the middle of that band.
+    // the layer it needs 3:1 (~0.16 on #262626, higher on a lighter layer).
+    final floor = math.max(
+      0.1585,
+      3 * (base.layer.computeLuminance() + 0.05) - 0.05,
+    );
+    final target = math.max(0.17, floor + 0.003);
     final l = seed.computeLuminance();
-    fill = (l >= 0.1585 && l <= 0.18)
+    fill = (l >= floor && l <= 0.18)
         ? seed
-        : (l < 0.162
-              ? _atLeastLuminance(seed, 0.17)
-              : _atMostLuminance(seed, 0.17));
+        : (l < floor + 0.0035
+              ? _atLeastLuminance(seed, target)
+              : _atMostLuminance(seed, target));
     text = _atLeastLuminance(fill, 0.40);
     focus = const Color(0xFFFFFFFF);
   } else {
