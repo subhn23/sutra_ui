@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi quota: user page mockup</title>
+  <link rel="stylesheet" href="../src/sutra.css">
+  <link rel="stylesheet" href="quota.css">
+  <script type="module" src="quota.js"></script>
+</head>
+<body>
+  <su-page-header id="header">
+    <su-segmented id="role" label="Viewing as" value="user" options='[["user","User"],["admin","Admin"]]'></su-segmented>
+  </su-page-header>
+  <main id="app"></main>
+  <footer class="note">Mockup with sample data. Nothing is saved and no device is really blocked.</footer>
+  <su-dialog id="confirm" heading="Block device?">
+    <p id="confirm-text"></p>
+    <su-button slot="actions" kind="secondary" id="confirm-no">Cancel</su-button>
+    <su-button slot="actions" id="confirm-yes">Block device</su-button>
+  </su-dialog>
+  <su-dialog id="rename" heading="Rename device">
+    <su-text-field id="rename-name" label="Device name"></su-text-field>
+    <su-button slot="actions" kind="secondary" id="rename-cancel">Cancel</su-button>
+    <su-button slot="actions" id="rename-save">Save name</su-button>
+  </su-dialog>
+  <su-dialog id="request" heading="Request more data">
+    <su-text-field id="request-amount" label="Extra data (GB)" type="number"></su-text-field>
+    <su-text-field id="request-reason" label="Reason (optional)" rows="3"></su-text-field>
+    <su-button slot="actions" kind="secondary" id="request-cancel">Cancel</su-button>
+    <su-button slot="actions" id="request-send">Send request</su-button>
+  </su-dialog>
+</body>
+</html>
