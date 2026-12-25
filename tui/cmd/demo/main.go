@@ -2,6 +2,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"time"
@@ -11,20 +12,22 @@ import (
 )
 
 type model struct {
-	palette sutra.Palette
-	nav     *sutra.Scaffold
-	pages   []*sutra.Form
-	picker  *sutra.Picker
-	upload  *sutra.FileUpload
-	width   int
-	quit    bool
+	design sutra.Design
+	dark   bool
+	nav    *sutra.Scaffold
+	pages  []*sutra.Form
+	picker *sutra.Picker
+	upload *sutra.FileUpload
+	width  int
+	quit   bool
 }
 
 func newModel() *model {
 	m := &model{
-		palette: sutra.Dark,
-		nav:     &sutra.Scaffold{Destinations: []string{"Controls", "Inputs", "Data", "Calendar", "Files", "Forms"}},
-		width:   80,
+		design: sutra.Sharp,
+		dark:   true,
+		nav:    &sutra.Scaffold{Destinations: []string{"Controls", "Inputs", "Data", "Calendar", "Files", "Forms"}},
+		width:  80,
 	}
 	upload := &sutra.FileUpload{Label: "Attachments"}
 	m.upload = upload
@@ -86,8 +89,10 @@ func newModel() *model {
 		}},
 	}
 	m.picker = &sutra.Picker{Commands: []sutra.Command{
-		{Label: "Light theme", Run: func() { m.palette = sutra.Light }},
-		{Label: "Dark theme", Run: func() { m.palette = sutra.Dark }},
+		{Label: "Light theme", Run: func() { m.dark = false }},
+		{Label: "Dark theme", Run: func() { m.dark = true }},
+		{Label: "Sharp design", Run: func() { m.design = sutra.Sharp }},
+		{Label: "Retro design", Run: func() { m.design = sutra.Retro }},
 		{Label: "Quit", Run: func() { m.quit = true }},
 	}}
 	return m
@@ -100,9 +105,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
 	case tea.BackgroundColorMsg:
-		if !msg.IsDark() {
-			m.palette = sutra.Light
-		}
+		m.dark = msg.IsDark()
 	case tea.PasteMsg:
 		// A file dropped onto the terminal arrives as a paste of its path.
 		if m.nav.Selected == 4 {
@@ -127,7 +130,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m *model) View() tea.View {
-	c := sutra.Context{P: m.palette, Width: m.width, Focused: true}
+	c := sutra.Context{P: m.design.Palette(m.dark), Design: m.design, Width: m.width, Focused: true}
 	inner := c
 	inner.Width = min(m.nav.BodyWidth(m.width), 60)
 	body := m.pages[m.nav.Selected].View(inner)
@@ -141,7 +144,13 @@ func (m *model) View() tea.View {
 }
 
 func main() {
-	if _, err := tea.NewProgram(newModel()).Run(); err != nil {
+	retro := flag.Bool("retro", false, "start in the retro design")
+	flag.Parse()
+	m := newModel()
+	if *retro {
+		m.design = sutra.Retro
+	}
+	if _, err := tea.NewProgram(m).Run(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

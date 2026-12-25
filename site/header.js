@@ -10,7 +10,8 @@ const themes = { system: 'Auto', light: 'Light', dark: 'Dark' };
 let design = store.get('su-design') === 'retro' ? 'retro' : 'sharp';
 let theme = Object.hasOwn(themes, store.get('su-theme')) ? store.get('su-theme') : 'system';
 
-const page = location.pathname.endsWith('components.html') ? 'components.html' : './';
+const file = location.pathname.split('/').pop();
+const page = file === 'components.html' ? file : file === '' || file === 'index.html' ? './' : null;
 const links = [
   ['./', 'Overview', 'home'],
   ['components.html', 'Components', 'blocks'],
@@ -52,3 +53,16 @@ toggle.addEventListener('click', () => {
   apply();
 });
 apply();
+
+const foot = document.querySelector('footer.foot');
+if (foot) {
+  foot.innerHTML = `
+    <div class="foot-in">
+      <span>Made by <a href="https://subhendra.com">Subhendra Kumar Satapathy</a></span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/subhn23/sutra_ui">${icon('code')}Source</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+      </nav>
+    </div>`;
+}

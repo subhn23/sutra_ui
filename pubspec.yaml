@@ -2,6 +2,8 @@ name: sutra_ui
 description: "Adaptive, Carbon-inspired design language for Flutter apps: tokens, widgets and phone/tablet/desktop layout helpers. No Material."
 version: 0.1.0
 publish_to: none
+homepage: https://subhn23.github.io/sutra_ui/
+repository: https://github.com/subhn23/sutra_ui
 
 environment:
   sdk: ^3.13.1

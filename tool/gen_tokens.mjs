@@ -60,14 +60,12 @@ type Palette struct {
 ${light.map(([k]) => `\t${pascal(k)} color.Color`).join('\n')}
 }
 
-// Light and Dark are the two Sutra themes.
+// One light and dark palette for each design. See design.go.
 var (
-\tLight = Palette{
-${goTheme(light).replace(/^/gm, '\t')}
-\t}
-\tDark = Palette{
-${goTheme(dark).replace(/^/gm, '\t')}
-\t}
+${Object.entries(designs).flatMap(([n, pair]) => pair.map((_, i) => {
+  const name = (n === 'sharp' ? '' : pascal(n)) + ['Light', 'Dark'][i];
+  return `\t${name} = Palette{\n${goTheme(palettes[n][i]).replace(/^/gm, '\t')}\n\t}`;
+})).join('\n')}
 )
 `;
 

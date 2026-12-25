@@ -29,19 +29,20 @@ From the gallery app in [`example/`](example/).
 <sub>Foundations on a phone</sub>
 
 ## Designs
-| Design | Look | Flutter | Web |
-|---|---|---|---|
-| `sharp` (default) | square, flat, bordered | `SuApp(...)` | nothing to set |
-| `retro` | paper surfaces, rounded corners, thick outlines, hard shadows | `SuApp(style: SuStyle.retro, ...)` | `<html data-style="retro">` |
+| Design | Look | Flutter | Web | Terminal |
+|---|---|---|---|---|
+| `sharp` (default) | square, flat, bordered | `SuApp(...)` | nothing to set | nothing to set |
+| `retro` | paper surfaces, rounded corners, thick outlines, hard shadows | `SuApp(style: SuStyle.retro, ...)` | `<html data-style="retro">` | `Context{Design: sutra.Retro, P: sutra.Retro.Palette(dark)}` |
 
-The terminal edition has `sharp` only.
+A terminal cannot choose fonts, so `retro` there is colour, corners and shadow.
 
 To add a design:
 1. Add a light and dark palette to `lib/src/tokens.dart`, list it in
    `tool/gen_tokens.mjs` and run that script.
 2. Flutter: add a `SuStyle` constant in `lib/src/style.dart` and list it in
    `SuStyle.all`. The tests and the gallery pick it up from there.
-3. Web: add `webcomponents/src/styles/<name>.css`, import it in `sutra.css`, and
+3. Terminal: add a `Design` in `tui/design.go`.
+4. Web: add `webcomponents/src/styles/<name>.css`, import it in `sutra.css`, and
    add the name to `designs` in `test/sweep.spec.js` and the menu in `demo.html`.
 
 In your own widgets, `SuTheme.styleOf(context)` gives the current design, for
@@ -145,6 +146,13 @@ flutter pub get && flutter analyze && flutter test
 Golden images live in `test/golden/images`. They differ between operating
 systems, so they run on macOS only and are skipped in CI. After an intended
 visual change: `flutter test --update-goldens test/golden`, then review the diff.
+
+## Author
+[Subhendra Kumar Satapathy](https://subhendra.com) ·
+[source repository](https://github.com/subhn23/sutra_ui)
+
+The website's [privacy policy](https://subhn23.github.io/sutra_ui/privacy.html) and
+[terms of use](https://subhn23.github.io/sutra_ui/terms.html).
 
 ## License
 MIT. Bundled fonts are under the SIL Open Font License (`assets/fonts/OFL-IBMPlex.txt`).

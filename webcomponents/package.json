@@ -2,6 +2,9 @@
   "name": "sutra-ui-web",
   "version": "0.1.0",
   "private": true,
+  "author": "Subhendra Kumar Satapathy (https://subhendra.com)",
+  "homepage": "https://subhn23.github.io/sutra_ui/",
+  "repository": { "type": "git", "url": "git+https://github.com/subhn23/sutra_ui.git", "directory": "webcomponents" },
   "type": "module",
   "exports": {
     ".": "./src/index.js",

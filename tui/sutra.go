@@ -1,5 +1,5 @@
-// Package sutra is the terminal edition of Sutra UI: sharp, flat and bordered,
-// keyboard first, and never dependent on colour alone.
+// Package sutra is the terminal edition of Sutra UI: bordered, in one of several
+// designs, keyboard first, and never dependent on colour alone.
 //
 // Widgets hold their own state, take key presses through Update and draw
 // themselves with View. They plug into any Bubble Tea v2 model.
@@ -17,6 +17,8 @@ type Context struct {
 	P       Palette
 	Width   int
 	Focused bool
+	// Design is the look. The zero value draws as Sharp; set P to match it.
+	Design Design
 }
 
 // Widget is a focusable component. Update reports whether it used the key.
@@ -92,15 +94,25 @@ func cursor(c Context, here bool) string {
 	return " "
 }
 
-// box draws a square border, heavier when focused.
+// box draws a border, heavier when focused, in the shape of the design.
 func box(c Context, body string) string {
 	border, colour := lipgloss.NormalBorder(), c.P.Border
+	if c.Design.Rounded {
+		border, colour = lipgloss.RoundedBorder(), c.P.BorderStrong
+	}
 	if c.Focused {
 		border, colour = lipgloss.ThickBorder(), c.P.Focus
 	}
 	s := lipgloss.NewStyle().Border(border).BorderForeground(colour).Padding(0, 1)
-	if c.Width > 0 {
-		s = s.Width(c.Width)
+	width := c.Width
+	if c.Design.Shadow && width > 0 {
+		width = max(width-1, 1)
+	}
+	if width > 0 {
+		s = s.Width(width)
+	}
+	if c.Design.Shadow {
+		return shadow(c.P, s.Render(body))
 	}
 	return s.Render(body)
 }

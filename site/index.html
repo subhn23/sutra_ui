@@ -61,7 +61,9 @@
         <su-card>
           <h3><span data-icon="terminal"></span> Terminal (Go)</h3>
           <pre tabindex="0"><code>go get github.com/subhn23/sutra_ui/tui</code></pre>
-          <p>Built on Bubble Tea. It has the sharp design only.</p>
+          <pre tabindex="0"><code>sutra.Context{Design: sutra.Retro,
+  P: sutra.Retro.Palette(dark)}</code></pre>
+          <p>Built on Bubble Tea. Has both designs.</p>
         </su-card>
       </div>
     </section>
@@ -71,13 +73,15 @@
       <p>Sutra UI is an open-source component library built directly on Flutter's widgets layer, with no Material or Cupertino dependency, and carried over to plain HTML custom elements and terminal apps.</p>
       <ul>
         <li><strong>Sharp</strong> is the default: square, flat and bordered, following the structure of IBM's Carbon design system.</li>
-        <li><strong>Retro</strong> has paper surfaces, rounded corners, thick outlines and hard shadows. It is available for Flutter and the web.</li>
+        <li><strong>Retro</strong> has paper surfaces, rounded corners, thick outlines and hard shadows. It is available for Flutter, the web and the terminal.</li>
+        <li>Made by <a href="https://subhendra.com">Subhendra Kumar Satapathy</a>.</li>
         <li>Text colours are checked for contrast in light and dark themes.</li>
         <li>Type is IBM Plex, under the SIL Open Font License. The code is under the MIT License.</li>
       </ul>
       <p><a href="https://github.com/subhn23/sutra_ui">Source code on GitHub</a></p>
     </section>
   </main>
+  <footer class="foot"></footer>
 
   <script type="module">
     import './src/index.js';

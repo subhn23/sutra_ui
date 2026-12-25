@@ -60,7 +60,8 @@ func (b *Button) View(c Context) string {
 	s := lipgloss.NewStyle().Padding(0, 2)
 	switch b.Kind {
 	case Primary:
-		s = s.Background(c.P.Accent).Foreground(c.P.OnAccent)
+		fill, on := c.Design.primary(c.P)
+		s = s.Background(fill).Foreground(on)
 	case Secondary:
 		s = s.Background(c.P.Secondary).Foreground(c.P.OnSecondary)
 	default:
