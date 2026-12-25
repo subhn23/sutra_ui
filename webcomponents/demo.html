@@ -6,7 +6,10 @@
   <title>Sutra UI web components</title>
   <link rel="stylesheet" href="src/sutra.css">
   <style>
-    main { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding: 24px; align-items: start; }
+    main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto; padding: 24px; align-items: start; }
+    section { min-width: 0; }
+    /* Layout components need the whole row. */
+    section:has(su-two-pane, su-scaffold) { grid-column: 1 / -1; }
     h2 { font: 400 14px 'IBM Plex Mono', monospace; }
   </style>
 </head>
