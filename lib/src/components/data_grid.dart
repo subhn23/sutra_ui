@@ -126,6 +126,8 @@ class _SuDataGridState<R> extends State<SuDataGrid<R>> {
           decoration: BoxDecoration(
             color: on ? c.accent : suClear,
             border: Border.all(color: on ? c.accent : c.borderStrong, width: 2),
+            borderRadius: SuTheme.styleOf(context)
+                .corners(SuTheme.styleOf(context).checkRadius),
           ),
           child: on
               ? Icon(LucideIcons.check, size: 16, color: c.onAccent)

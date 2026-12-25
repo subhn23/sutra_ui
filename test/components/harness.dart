@@ -9,6 +9,7 @@ Future<void> pumpSu(
   Size size = const Size(800, 900),
   Brightness brightness = Brightness.light,
   double textScale = 1,
+  SuStyle style = SuStyle.sharp,
 }) async {
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
@@ -18,6 +19,7 @@ Future<void> pumpSu(
   await t.pumpWidget(
     SuApp(
       brightness: brightness,
+      style: style,
       home: Align(alignment: Alignment.topLeft, child: child),
     ),
   );

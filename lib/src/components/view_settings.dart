@@ -139,7 +139,10 @@ class _SuViewSettingsDialogState extends State<SuViewSettingsDialog> {
       header: true,
       child: Padding(
         padding: const EdgeInsets.only(top: SuSpace.s3, bottom: SuSpace.s1),
-        child: Text(text, style: SuType.heading(c)),
+        child: Text(
+          text,
+          style: SuTheme.styleOf(context).heading(SuType.heading(c)),
+        ),
       ),
     );
     return SuDialog(

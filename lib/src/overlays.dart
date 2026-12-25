@@ -20,6 +20,7 @@ Future<T?> showSuDialog<T>(
   bool barrierDismissible = true,
 }) {
   final colors = SuTheme.of(context);
+  final style = SuTheme.styleOf(context);
   return Navigator.of(context).push<T>(
     RawDialogRoute<T>(
       barrierDismissible: barrierDismissible,
@@ -28,6 +29,7 @@ Future<T?> showSuDialog<T>(
       transitionDuration: const Duration(milliseconds: 120),
       pageBuilder: (ctx, _, _) => SuTheme(
         colors: colors,
+        style: style,
         child: Shortcuts(
           shortcuts: const {
             SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
@@ -91,10 +93,8 @@ class SuDialog extends StatelessWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxWidth),
           child: Container(
-            decoration: BoxDecoration(
-              color: c.layer,
-              border: Border.all(color: c.borderStrong),
-            ),
+            decoration: SuTheme.styleOf(context)
+                .panel(c, border: c.borderStrong),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,7 +106,10 @@ class SuDialog extends StatelessWidget {
                     SuSpace.s5,
                     SuSpace.s3,
                   ),
-                  child: Text(title, style: SuType.title(c)),
+                  child: Text(
+                    title,
+                    style: SuTheme.styleOf(context).heading(SuType.title(c)),
+                  ),
                 ),
                 Flexible(
                   child: SingleChildScrollView(
@@ -141,6 +144,7 @@ VoidCallback showSuToast(
 }) {
   final overlay = Overlay.of(context, rootOverlay: true);
   final colors = SuTheme.of(context);
+  final style = SuTheme.styleOf(context);
   late OverlayEntry entry;
   Timer? timer;
   var removed = false;
@@ -155,6 +159,7 @@ VoidCallback showSuToast(
   entry = OverlayEntry(
     builder: (_) => SuTheme(
       colors: colors,
+      style: style,
       child: Positioned(
         left: SuSpace.s4,
         right: SuSpace.s4,
@@ -165,7 +170,12 @@ VoidCallback showSuToast(
             constraints: const BoxConstraints(maxWidth: 480),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                border: Border.all(color: colors.borderStrong),
+                border: Border.all(
+                  color: colors.borderStrong,
+                  width: style.line,
+                ),
+                borderRadius: style.corners(style.controlRadius),
+                boxShadow: style.shadow(colors, style.shadowOffset),
               ),
               child: SuNotification(
                 status: status,
@@ -241,7 +251,11 @@ class _SuTooltipState extends State<SuTooltip> {
                     horizontal: SuSpace.s3,
                     vertical: SuSpace.s2,
                   ),
-                  color: c.secondary,
+                  decoration: BoxDecoration(
+                    color: c.secondary,
+                    borderRadius: SuTheme.styleOf(context)
+                        .corners(SuTheme.styleOf(context).controlRadius),
+                  ),
                   child: Text(
                     widget.message,
                     style: SuType.caption(c).copyWith(color: c.onSecondary),

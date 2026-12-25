@@ -25,7 +25,28 @@ From the gallery app in [`example/`](example/).
 
 <sub>Foundations on a phone</sub>
 
+## Designs
+| Design | Look | Flutter | Web |
+|---|---|---|---|
+| `sharp` (default) | square, flat, bordered | `SuApp(...)` | nothing to set |
+| `retro` | paper surfaces, rounded corners, thick outlines, hard shadows | `SuApp(style: SuStyle.retro, ...)` | `<html data-style="retro">` |
+
+The terminal edition has `sharp` only.
+
+To add a design:
+1. Add a light and dark palette to `lib/src/tokens.dart`, list it in
+   `tool/gen_tokens.mjs` and run that script.
+2. Flutter: add a `SuStyle` constant in `lib/src/style.dart` and list it in
+   `SuStyle.all`. The tests and the gallery pick it up from there.
+3. Web: add `webcomponents/src/styles/<name>.css`, import it in `sutra.css`, and
+   add the name to `designs` in `test/sweep.spec.js` and the menu in `demo.html`.
+
+In your own widgets, `SuTheme.styleOf(context)` gives the current design, for
+example `style.panel(colors)` for a card-like box.
+
 ## Design language
+This describes `sharp`.
+
 Sharp, flat and bordered. The structure follows IBM Carbon's principles; type is
 IBM Plex Sans and Plex Mono (SIL OFL, bundled in the package).
 

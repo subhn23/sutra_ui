@@ -26,5 +26,6 @@ export 'src/layout/adaptive_scaffold.dart';
 export 'src/layout/two_pane.dart';
 export 'src/layout/window_size.dart';
 export 'src/overlays.dart';
+export 'src/style.dart';
 export 'src/tokens.dart';
 export 'src/widgets.dart';

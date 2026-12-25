@@ -86,10 +86,8 @@ class SuSearchSelect<T> extends StatelessWidget {
                     width: width,
                     constraints: const BoxConstraints(minHeight: 48),
                     padding: const EdgeInsets.symmetric(horizontal: SuSpace.s4),
-                    decoration: BoxDecoration(
-                      color: c.layerRaised,
-                      border: Border(bottom: BorderSide(color: c.borderStrong)),
-                    ),
+                    decoration: SuTheme.styleOf(context)
+                        .field(c, c.layerRaised),
                     child: Row(
                       children: [
                         Expanded(child: Text(summary, style: SuType.body(c))),

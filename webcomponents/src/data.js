@@ -66,7 +66,7 @@ export function checkFile(file, accept, maxBytes) {
  */
 class FileUpload extends SuControl {
   static styles = `
-    .zone { display: grid; justify-items: center; gap: 8px; padding: 24px; text-align: center; background: var(--su-layer); border: 1px solid var(--su-border-strong); }
+    .zone { display: grid; justify-items: center; gap: 8px; padding: 24px; text-align: center; background: var(--su-layer); border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); border-radius: var(--su-radius, 0); }
     .zone.over { background: var(--su-layer-raised); border: 2px solid var(--su-accent); }
     .pick { border-color: var(--su-accent-text); color: var(--su-accent-text); }
     ul { list-style: none; margin: 0; padding: 0; }

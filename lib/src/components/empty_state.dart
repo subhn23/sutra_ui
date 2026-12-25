@@ -50,7 +50,7 @@ class SuEmptyState extends StatelessWidget {
               child: Text(
                 title,
                 textAlign: TextAlign.center,
-                style: SuType.heading(c),
+                style: SuTheme.styleOf(context).heading(SuType.heading(c)),
               ),
             ),
             if (message != null)

@@ -53,75 +53,78 @@ class SuNotification extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       container: true,
-      child: Container(
-        decoration: BoxDecoration(
-          color: c.layerRaised,
-          border: Border(
-            left: BorderSide(color: suStatusColor(c, status), width: 4),
-          ),
-        ),
-        padding: const EdgeInsets.fromLTRB(
-          SuSpace.s4,
-          SuSpace.s3,
-          SuSpace.s2,
-          SuSpace.s3,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Icon(
-                _statusIcon(status),
-                size: 20,
-                color: _statusText(c, status),
-              ),
+      child: SuTheme.styleOf(context).clip(
+        Container(
+          decoration: BoxDecoration(
+            color: c.layerRaised,
+            border: Border(
+              left: BorderSide(color: suStatusColor(c, status), width: 4),
             ),
-            const SizedBox(width: SuSpace.s3),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: SuType.subtle(c)
-                          .copyWith(color: c.text, fontWeight: FontWeight.w600),
-                    ),
-                    if (message != null) ...[
-                      const SizedBox(height: 2),
-                      Text(message!, style: SuType.subtle(c)),
-                    ],
-                    if (actionLabel != null) ...[
-                      const SizedBox(height: SuSpace.s2),
-                      GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: onAction,
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: Text(
-                            actionLabel!,
-                            style: SuType.subtle(c).copyWith(
-                              color: c.accentText,
-                              fontWeight: FontWeight.w600,
+          ),
+          padding: const EdgeInsets.fromLTRB(
+            SuSpace.s4,
+            SuSpace.s3,
+            SuSpace.s2,
+            SuSpace.s3,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(
+                  _statusIcon(status),
+                  size: 20,
+                  color: _statusText(c, status),
+                ),
+              ),
+              const SizedBox(width: SuSpace.s3),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: SuType.subtle(
+                          c,
+                        ).copyWith(color: c.text, fontWeight: FontWeight.w600),
+                      ),
+                      if (message != null) ...[
+                        const SizedBox(height: 2),
+                        Text(message!, style: SuType.subtle(c)),
+                      ],
+                      if (actionLabel != null) ...[
+                        const SizedBox(height: SuSpace.s2),
+                        GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: onAction,
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            child: Text(
+                              actionLabel!,
+                              style: SuType.subtle(c).copyWith(
+                                color: c.accentText,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
-            if (onClose != null)
-              SuIconButton(
-                key: const Key('su-notification-close'),
-                icon: LucideIcons.x,
-                semanticLabel: 'Close',
-                onPressed: onClose,
-              ),
-          ],
+              if (onClose != null)
+                SuIconButton(
+                  key: const Key('su-notification-close'),
+                  icon: LucideIcons.x,
+                  semanticLabel: 'Close',
+                  onPressed: onClose,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -304,10 +307,14 @@ class SuTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: SuSpace.s2, vertical: 2),
       margin: const EdgeInsets.only(right: SuSpace.s2, bottom: SuSpace.s1),
-      decoration: BoxDecoration(
-        color: c.layer,
-        border: Border.all(color: color),
-      ),
+      decoration: SuTheme.styleOf(context)
+          .control(c, color: c.layer)
+          .copyWith(
+            border: Border.all(
+              color: color,
+              width: SuTheme.styleOf(context).line,
+            ),
+          ),
       child: Text(label, style: SuType.caption(c).copyWith(color: text)),
     );
   }

@@ -14,6 +14,11 @@ Plain HTML custom elements. No framework and no build step.
   open <http://127.0.0.1:4173/demo.html>.
 * **Theme:** follows the system. Force it with `data-theme="light"` or `"dark"`
   on `<html>`.
+* **Design:** `sharp` is the default. Set `data-style="retro"` on `<html>` for
+  the soft-brutalist look. To add a design, add a light and dark palette to
+  `lib/src/tokens.dart`, list it in `tool/gen_tokens.mjs`, run that script, then
+  add `src/styles/<name>.css` for shape and type, import it in `sutra.css` and
+  add it to `designs` in `test/sweep.spec.js` and the menu in `demo.html`.
 * **Lists and tables** take JSON attributes (`options`, `items`, `rows`).
 * **Events** are `su-change`, `su-select`, `su-run`, `su-remove`, `su-reorder`,
   `su-refresh` (call `detail.done()`), `su-close` and `su-toggle`.
