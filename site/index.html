@@ -6,27 +6,16 @@
   <title>Sutra UI: one component library, several designs</title>
   <meta name="description" content="An adaptive design language for Flutter, web components and terminal apps, with switchable designs.">
   <link rel="stylesheet" href="src/sutra.css">
+  <link rel="stylesheet" href="header.css">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <header class="bar">
-    <a class="brand" href="./">Sutra UI</a>
-    <nav aria-label="Site">
-      <a href="components.html">Components</a>
-      <a href="gallery/">Flutter gallery</a>
-      <a href="#about">About</a>
-      <a href="https://github.com/subhn23/sutra_ui">GitHub</a>
-    </nav>
-  </header>
+  <header class="bar"></header>
 
   <main>
     <section class="hero">
       <h1>One component library. Several designs.</h1>
-      <p>Sutra UI is a small, adaptive design language for Flutter, the web and the terminal. Pick a design and this page redraws itself with it.</p>
-      <div class="switches">
-        <su-segmented id="design" label="Design" value="sharp" options='[["sharp","Sharp"],["retro","Retro"]]'></su-segmented>
-        <su-segmented id="theme" label="Theme" value="system" options='[["system","System"],["light","Light"],["dark","Dark"]]'></su-segmented>
-      </div>
+      <p>Sutra UI is a small, adaptive design language for Flutter, the web and the terminal. Switch the design in the top bar and this page redraws itself with it.</p>
     </section>
 
     <section aria-labelledby="try">
@@ -92,12 +81,7 @@
 
   <script type="module">
     import './src/index.js';
-    const root = document.documentElement.dataset;
-    document.querySelector('#design').addEventListener('su-change', (e) => (root.style = e.detail.value));
-    document.querySelector('#theme').addEventListener('su-change', (e) => {
-      if (e.detail.value === 'system') delete root.theme;
-      else root.theme = e.detail.value;
-    });
+    import './header.js';
   </script>
 </body>
 </html>

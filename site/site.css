@@ -1,16 +1,12 @@
 body { line-height: 1.5; }
 a { color: var(--su-accent-text); }
-h1, h2, h3, .brand { font-family: var(--su-font-heading, inherit); }
+h1, h2, h3 { font-family: var(--su-font-heading, inherit); }
 h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 300; line-height: 1.15; margin: 0 0 16px; }
 h2 { font-weight: 400; margin: 0 0 16px; }
 h3 { margin: 0; font-size: 1.125rem; }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 24px;
-  background: var(--su-layer); border-bottom: var(--su-line, 1px) solid var(--su-frame, var(--su-border)); }
-.bar nav { display: flex; flex-wrap: wrap; gap: 20px; }
-.brand { color: var(--su-text); font-weight: 600; text-decoration: none; }
 main { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
 section { padding-top: 48px; }
-.switches, .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: start; }
 su-card { min-width: 0; }
 su-card > * + * { display: block; margin-top: 16px; }

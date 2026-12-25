@@ -1,0 +1,36 @@
+body { margin: 0; }
+.bar { position: sticky; top: 0; z-index: 20; min-height: 65px; background: var(--su-layer);
+  border-bottom: var(--su-line, 1px) solid var(--su-frame, var(--su-border)); }
+.bar-in { display: flex; align-items: stretch; gap: 32px; max-width: 1080px; min-height: 64px; margin: 0 auto; padding: 0 24px; }
+.bar a { text-decoration: none; }
+.bar .brand { display: flex; align-items: center; gap: 12px; color: var(--su-text); white-space: nowrap;
+  font: 600 1.125rem var(--su-font-heading, inherit); }
+.brand svg rect:first-child { fill: none; stroke: var(--su-text); stroke-width: 2; rx: var(--su-radius-check, 0); }
+.brand svg rect:last-child { fill: var(--su-primary, var(--su-accent)); rx: var(--su-radius-check, 0); }
+.bar nav { display: flex; overflow-x: auto; }
+.bar nav a { display: flex; align-items: center; padding: 0 14px; white-space: nowrap; font-size: .875rem;
+  color: var(--su-text-subtle); border-block: 3px solid transparent; }
+.bar nav a:hover { color: var(--su-text); background: var(--su-layer-raised); }
+.bar nav a[aria-current=page] { color: var(--su-text); font-weight: 600; border-bottom-color: var(--su-accent); }
+.bar a:focus-visible { outline: 2px solid var(--su-focus); outline-offset: -2px; }
+.tools { flex: none; display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.tools #theme { min-width: 104px; }
+.bar .repo { display: flex; align-items: center; gap: 4px; min-height: 46px; padding: 0 16px; white-space: nowrap; font-size: .875rem; color: var(--su-text);
+  border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); border-radius: var(--su-radius-control, 0); }
+.bar .repo:hover { background: var(--su-layer-raised); }
+[id] { scroll-margin-top: 80px; }
+
+/* Narrow windows: brand and tools first, navigation on its own row. */
+@media (max-width: 1040px) {
+  .bar { position: static; }
+  .bar-in { flex-wrap: wrap; gap: 0 16px; padding: 0 16px; }
+  .bar .brand { min-height: 64px; }
+  .bar nav { order: 1; width: 100%; min-height: 48px; border-top: 1px solid var(--su-border); }
+  .bar nav a { padding: 0 10px; }
+}
+@media (max-width: 560px) {
+  .bar-in { position: relative; }
+  .tools { flex: auto; width: 100%; justify-content: space-between; margin: 0; padding-bottom: 12px; }
+  /* The repository link moves up beside the brand. */
+  .bar .repo { position: absolute; top: 8px; inset-inline-end: 16px; }
+}
