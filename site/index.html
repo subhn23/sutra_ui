@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sutra UI: one component library, several designs</title>
+  <meta name="description" content="An adaptive design language for Flutter, web components and terminal apps, with switchable designs.">
+  <link rel="stylesheet" href="src/sutra.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./">Sutra UI</a>
+    <nav aria-label="Site">
+      <a href="components.html">Components</a>
+      <a href="gallery/">Flutter gallery</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/subhn23/sutra_ui">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>One component library. Several designs.</h1>
+      <p>Sutra UI is a small, adaptive design language for Flutter, the web and the terminal. Pick a design and this page redraws itself with it.</p>
+      <div class="switches">
+        <su-segmented id="design" label="Design" value="sharp" options='[["sharp","Sharp"],["retro","Retro"]]'></su-segmented>
+        <su-segmented id="theme" label="Theme" value="system" options='[["system","System"],["light","Light"],["dark","Dark"]]'></su-segmented>
+      </div>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it</h2>
+      <div class="grid">
+        <su-card>
+          <su-text-field label="Name" helper="As it should appear" name="name"></su-text-field>
+          <su-select label="Edition" options='[["f","Flutter"],["w","Web components"],["t","Terminal"]]'></su-select>
+          <div class="row"><su-button>Save</su-button><su-button kind="tertiary">Cancel</su-button></div>
+        </su-card>
+        <su-card>
+          <su-switch checked>Sync over Wi-Fi only</su-switch>
+          <su-checkbox>Remember this device</su-checkbox>
+          <su-slider label="Text size" value="40"></su-slider>
+          <su-meter label="Strength" segments="4" filled="3" status="success"></su-meter>
+          <div class="row"><su-tag>Draft</su-tag><su-tag status="success">Done</su-tag><su-tag status="warning">Due soon</su-tag></div>
+        </su-card>
+        <su-card>
+          <su-notification status="info" heading="Same components">Only colour, shape, depth and type change between designs.</su-notification>
+          <su-calendar></su-calendar>
+        </su-card>
+      </div>
+      <p><a href="components.html">See every web component</a> or <a href="gallery/">open the Flutter gallery</a>.</p>
+    </section>
+
+    <section aria-labelledby="start">
+      <h2 id="start">Get started</h2>
+      <div class="grid">
+        <su-card>
+          <h3>Flutter</h3>
+          <pre tabindex="0"><code>dependencies:
+  sutra_ui:
+    git: https://github.com/subhn23/sutra_ui.git</code></pre>
+          <pre tabindex="0"><code>SuApp(style: SuStyle.retro, home: ...)</code></pre>
+        </su-card>
+        <su-card>
+          <h3>Web components</h3>
+          <p>Copy <code>webcomponents/src</code> and <code>webcomponents/fonts</code> into your project. No build step.</p>
+          <pre tabindex="0"><code>&lt;html data-style="retro"&gt;
+&lt;link rel="stylesheet" href="src/sutra.css"&gt;
+&lt;script type="module" src="src/index.js"&gt;&lt;/script&gt;</code></pre>
+        </su-card>
+        <su-card>
+          <h3>Terminal (Go)</h3>
+          <pre tabindex="0"><code>go get github.com/subhn23/sutra_ui/tui</code></pre>
+          <p>Built on Bubble Tea. It has the sharp design only.</p>
+        </su-card>
+      </div>
+    </section>
+
+    <section aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <p>Sutra UI is an open-source component library built directly on Flutter's widgets layer, with no Material or Cupertino dependency, and carried over to plain HTML custom elements and terminal apps.</p>
+      <ul>
+        <li><strong>Sharp</strong> is the default: square, flat and bordered, following the structure of IBM's Carbon design system.</li>
+        <li><strong>Retro</strong> has paper surfaces, rounded corners, thick outlines and hard shadows. It is available for Flutter and the web.</li>
+        <li>Text colours are checked for contrast in light and dark themes.</li>
+        <li>Type is IBM Plex, under the SIL Open Font License. The code is under the MIT License.</li>
+      </ul>
+      <p><a href="https://github.com/subhn23/sutra_ui">Source code on GitHub</a></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import './src/index.js';
+    const root = document.documentElement.dataset;
+    document.querySelector('#design').addEventListener('su-change', (e) => (root.style = e.detail.value));
+    document.querySelector('#theme').addEventListener('su-change', (e) => {
+      if (e.detail.value === 'system') delete root.theme;
+      else root.theme = e.detail.value;
+    });
+  </script>
+</body>
+</html>
