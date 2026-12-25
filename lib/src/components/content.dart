@@ -85,9 +85,7 @@ class SuAvatarGroup extends StatelessWidget {
               width: 40,
               height: 40,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(color: c.borderStrong),
-              ),
+              decoration: SuTheme.styleOf(context).control(c),
               child: Text(
                 '+$rest',
                 textScaler: TextScaler.noScaling,

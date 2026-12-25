@@ -204,10 +204,11 @@ class _SuComboBoxState extends State<SuComboBox> {
             child: Container(
               width: box.maxWidth,
               constraints: const BoxConstraints(maxHeight: 240),
-              decoration: BoxDecoration(
-                color: c.layer,
-                border: Border.all(color: c.borderStrong),
-              ),
+              decoration: SuTheme.styleOf(context)
+                  .panel(c, border: c.borderStrong),
+              clipBehavior: SuTheme.styleOf(context).radius == 0
+                  ? Clip.none
+                  : Clip.antiAlias,
               child: ListView.builder(
                 padding: EdgeInsets.zero,
                 shrinkWrap: true,
@@ -269,7 +270,7 @@ class SuSpinButton extends StatelessWidget {
         const SingleActivator(LogicalKeyboardKey.arrowDown): () => _by(-step),
       },
       child: Container(
-        decoration: BoxDecoration(border: Border.all(color: c.borderStrong)),
+        decoration: SuTheme.styleOf(context).control(c),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -323,11 +324,10 @@ class SuChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
     final fg = selected ? c.background : c.text;
+    final style = SuTheme.styleOf(context);
     return Container(
-      decoration: BoxDecoration(
-        color: selected ? c.text : c.layer,
-        border: Border.all(color: c.borderStrong),
-      ),
+      decoration: style.control(c, color: selected ? c.text : c.layer),
+      clipBehavior: style.controlRadius == 0 ? Clip.none : Clip.antiAlias,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

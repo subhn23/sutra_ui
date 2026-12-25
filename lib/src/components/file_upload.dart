@@ -102,8 +102,10 @@ class SuFileUpload extends StatelessWidget {
             color: dragging ? c.layerRaised : c.layer,
             border: Border.all(
               color: dragging ? c.accent : c.borderStrong,
-              width: dragging ? 2 : 1,
+              width: dragging ? 2 : SuTheme.styleOf(context).line,
             ),
+            borderRadius: SuTheme.styleOf(context)
+                .corners(SuTheme.styleOf(context).radius),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

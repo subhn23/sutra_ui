@@ -85,10 +85,7 @@ class SuToolbar extends StatelessWidget {
       child: FocusTraversalGroup(
         child: Container(
           padding: const EdgeInsets.all(SuSpace.s1),
-          decoration: BoxDecoration(
-            color: c.layer,
-            border: Border.all(color: c.border),
-          ),
+          decoration: SuTheme.styleOf(context).panel(c, raised: false),
           child: Wrap(
             spacing: SuSpace.s1,
             runSpacing: SuSpace.s1,
@@ -139,7 +136,10 @@ class SuPageHeader extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(title, style: SuType.heading(c)),
+                  child: Text(
+                    title,
+                    style: SuTheme.styleOf(context).heading(SuType.heading(c)),
+                  ),
                 ),
                 if (subtitle != null) Text(subtitle!, style: SuType.subtle(c)),
               ],

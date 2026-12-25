@@ -169,7 +169,7 @@ define('su-wizard', Wizard, ['steps', 'finish-label']);
  */
 class ValueHelp extends SuControl {
   static styles = `.box { display: flex; } button.open { flex: none; border-bottom-color: var(--su-border-strong); background: var(--su-layer-raised); }
-    dialog { color: var(--su-text); background: var(--su-layer); border: 1px solid var(--su-border-strong); padding: 24px; width: min(640px, calc(100vw - 32px)); max-height: 85vh; }
+    dialog { color: var(--su-text); background: var(--su-layer); border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); border-radius: var(--su-radius, 0); box-shadow: var(--su-shadow, none); padding: 24px; width: min(640px, calc(100vw - 32px)); max-height: 85vh; }
     dialog::backdrop { background: color-mix(in srgb, var(--su-background) 72%, transparent); }
     h2 { margin: 0 0 12px; font-size: 1.75rem; font-weight: 400; } .wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: .875rem; } th, td { text-align: start; padding: 0 12px; height: 48px; border-bottom: 1px solid var(--su-border); }

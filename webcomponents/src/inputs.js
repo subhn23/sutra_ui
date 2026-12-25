@@ -5,14 +5,18 @@ class Button extends SuElement {
     :host { display: inline-block; }
     button { display: flex; align-items: center; justify-content: space-between; gap: 32px;
              width: 100%; font-size: .875rem; }
-    .primary { background: var(--su-accent); color: var(--su-on-accent); padding-inline-end: 48px; }
+    .primary { background: var(--su-primary, var(--su-accent)); color: var(--su-on-primary, var(--su-on-accent)); padding-inline-end: 48px; }
     .secondary { background: var(--su-secondary); color: var(--su-on-secondary); padding-inline-end: 48px; }
     .tertiary { border-color: var(--su-accent-text); color: var(--su-accent-text); padding-inline-end: 48px; }
     .ghost { color: var(--su-accent-text); }
+    .primary, .secondary, .tertiary { border: var(--su-line, 1px) solid var(--su-frame, transparent); box-shadow: var(--su-shadow-control, none); }
+    .tertiary { border-color: var(--su-frame, var(--su-accent-text)); }
+    .primary:hover, .secondary:hover, .tertiary:hover { transform: var(--su-lift, none); box-shadow: var(--su-shadow-lift, none); }
+    .primary:active, .secondary:active, .tertiary:active { transform: var(--su-press, none); box-shadow: var(--su-shadow-press, none); }
     .primary:hover, .secondary:hover { filter: brightness(1.12); }
     .tertiary:hover { background: var(--su-accent); color: var(--su-on-accent); }
     .ghost:hover { background: var(--su-layer-raised); }
-    button:disabled, button:disabled:hover { background: var(--su-border); color: var(--su-text); opacity: .5; filter: none; }`;
+    button:disabled, button:disabled:hover { background: var(--su-border); color: var(--su-text); opacity: .5; filter: none; transform: none; box-shadow: none; }`;
   render() {
     const kind = this.getAttribute('kind') ?? 'primary';
     const label = this.getAttribute('label');
@@ -177,7 +181,8 @@ define('su-combo-box', ComboBox, ['label', 'helper', 'error', 'options', 'disabl
 
 class Segmented extends SuControl {
   static styles = `
-    div { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--su-border-strong); }
+    div { display: inline-flex; flex-wrap: wrap; border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); border-radius: var(--su-radius-control, 0); overflow: hidden; }
+    div button { border-radius: 0; }
     button { background: var(--su-layer); color: var(--su-text-subtle); text-align: center; }
     button[aria-pressed=true] { background: var(--su-text); color: var(--su-background); }`;
   render() {
@@ -235,7 +240,7 @@ class RangeSlider extends SuControl {
 define('su-range-slider', RangeSlider, ['label', 'min', 'max', 'start', 'end']);
 
 class SpinButton extends SuControl {
-  static styles = `div { display: inline-flex; border: 1px solid var(--su-border-strong); }
+  static styles = `div { display: inline-flex; border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); border-radius: var(--su-radius-control, 0); overflow: hidden; } div button { border-radius: 0; }
     input { width: 5em !important; text-align: center; background: transparent !important; border: 0 !important; }`;
   render() {
     const label = esc(this.getAttribute('label'));
@@ -280,7 +285,7 @@ class Rating extends SuControl {
 define('su-rating', Rating, ['label', 'max', 'value', 'readonly']);
 
 class Chip extends SuElement {
-  static styles = `:host { display: inline-block; } .chip { display: inline-flex; border: 1px solid var(--su-border-strong); background: var(--su-layer); }
+  static styles = `:host { display: inline-block; } .chip { display: inline-flex; border: var(--su-line, 1px) solid var(--su-frame, var(--su-border-strong)); background: var(--su-layer); border-radius: var(--su-radius-control, 0); overflow: hidden; } .chip button { border-radius: 0; }
     .on { background: var(--su-text); color: var(--su-background); }`;
   render() {
     const on = this.hasAttribute('selected');

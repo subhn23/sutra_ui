@@ -24,7 +24,7 @@ class Breadcrumb extends SuElement {
 define('su-breadcrumb', Breadcrumb, ['items']);
 
 class Toolbar extends SuElement {
-  static styles = `div { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--su-layer); border: 1px solid var(--su-border); }`;
+  static styles = `div { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--su-layer); border: var(--su-line, 1px) solid var(--su-frame, var(--su-border)); border-radius: var(--su-radius, 0); }`;
   render() {
     return `<div role="toolbar" aria-label="${esc(this.getAttribute('label'))}"><slot></slot></div>`;
   }
