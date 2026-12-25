@@ -3,6 +3,28 @@
 A small, adaptive design language for Flutter apps. **No Material, Fluent or
 Cupertino dependency**: it is built directly on Flutter's `widgets` layer.
 
+## Screenshots
+
+From the gallery app in [`example/`](example/).
+
+**Foundations**
+
+<img src="docs/screenshots/foundations.png" width="800" alt="Foundations">
+
+**Controls, dark theme**
+
+<img src="docs/screenshots/controls-dark.png" width="800" alt="Controls, dark theme">
+
+**Content components**
+
+<img src="docs/screenshots/content.png" width="800" alt="Content components">
+
+<p>
+  <img src="docs/screenshots/phone.png" width="260" alt="Foundations on a phone">
+</p>
+
+<sub>Foundations on a phone</sub>
+
 ## Design language
 Sharp, flat and bordered. The structure follows IBM Carbon's principles; type is
 IBM Plex Sans and Plex Mono (SIL OFL, bundled in the package).
