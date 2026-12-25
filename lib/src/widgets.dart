@@ -43,6 +43,7 @@ class _SuButtonState extends State<SuButton> {
     final c = SuTheme.of(context);
     final enabled = widget.onPressed != null;
     final active = enabled && (_hover || _down);
+    final s = SuTheme.styleOf(context);
 
     final (Color bg, Color fg, Color border) = !enabled
         ? switch (widget.kind) {
@@ -51,7 +52,11 @@ class _SuButtonState extends State<SuButton> {
             _ => (c.border, c.borderStrong, c.border),
           }
         : switch (widget.kind) {
-            SuButtonKind.primary => (c.accent, c.onAccent, c.accent),
+            SuButtonKind.primary => (
+              s.primary(c),
+              s.onPrimary(c),
+              s.primary(c),
+            ),
             SuButtonKind.secondary => (c.secondary, c.onSecondary, c.secondary),
             SuButtonKind.tertiary =>
               active
@@ -81,8 +86,15 @@ class _SuButtonState extends State<SuButton> {
         widget.kind == SuButtonKind.tertiary;
     final label = Text(
       widget.label,
-      style: SuType.body(c).copyWith(color: fg, fontSize: 14, height: 1.2),
+      style: s.controlText(
+        SuType.body(c).copyWith(color: fg, fontSize: 14, height: 1.2),
+      ),
     );
+    // A raised button lifts under the pointer and sinks when pressed.
+    final raised = enabled && filled && s.controlShadowOffset > 0;
+    final depth = !raised
+        ? 0.0
+        : (_down ? 0.0 : s.controlShadowOffset + (_hover ? 1 : 0));
 
     return Semantics(
       button: true,
@@ -110,6 +122,13 @@ class _SuButtonState extends State<SuButton> {
           onTapUp: (_) => setState(() => _down = false),
           onTap: widget.onPressed,
           child: Container(
+            transform: raised
+                ? Matrix4.translationValues(
+                    s.controlShadowOffset - depth,
+                    s.controlShadowOffset - depth,
+                    0,
+                  )
+                : null,
             constraints: const BoxConstraints(minHeight: 48),
             padding: EdgeInsets.only(
               left: SuSpace.s4,
@@ -120,12 +139,17 @@ class _SuButtonState extends State<SuButton> {
               bottom: 15,
             ),
             decoration: BoxDecoration(
-              color: fill,
-              border: Border.all(color: border),
+              // A shadow is painted behind the whole box, so a raised button
+              // needs an opaque fill.
+              color: raised && fill == _clear ? c.layer : fill,
+              border: Border.all(
+                color: filled ? s.frame(c, border) : border,
+                width: s.line,
+              ),
+              borderRadius: s.corners(s.controlRadius),
+              boxShadow: raised && depth > 0 ? s.shadow(c, depth) : null,
             ),
-            foregroundDecoration: _focus
-                ? BoxDecoration(border: Border.all(color: c.focus, width: 2))
-                : null,
+            foregroundDecoration: _focus ? s.outline(c.focus) : null,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -161,10 +185,7 @@ class SuCard extends StatelessWidget {
     final c = SuTheme.of(context);
     return Container(
       padding: padding,
-      decoration: BoxDecoration(
-        color: c.layer,
-        border: Border.all(color: c.border),
-      ),
+      decoration: SuTheme.styleOf(context).panel(c),
       child: child,
     );
   }
@@ -188,6 +209,7 @@ class SuSwitchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
+    final s = SuTheme.styleOf(context);
     return Semantics(
       toggled: value,
       label: label,
@@ -221,8 +243,18 @@ class SuSwitchTile extends StatelessWidget {
                   alignment: value
                       ? Alignment.centerRight
                       : Alignment.centerLeft,
-                  color: value ? c.accent : c.borderStrong,
-                  child: Container(width: 16, height: 16, color: c.onAccent),
+                  decoration: BoxDecoration(
+                    color: value ? c.accent : c.borderStrong,
+                    borderRadius: s.corners(s.controlRadius),
+                  ),
+                  child: Container(
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: c.onAccent,
+                      borderRadius: s.corners(s.checkRadius),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -385,60 +417,63 @@ class SuSegmented<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
+    final s = SuTheme.styleOf(context);
     final entries = options.entries.toList();
     return Align(
       alignment: Alignment.centerLeft,
       widthFactor: 1,
       heightFactor: 1,
       child: Container(
-        decoration: BoxDecoration(border: Border.all(color: c.borderStrong)),
+        decoration: s.control(c),
         // Wraps rather than overflows when text is enlarged.
-        child: Wrap(
-          children: [
-            for (var i = 0; i < entries.length; i++)
-              Semantics(
-                key: itemKey?.call(entries[i].key),
-                button: true,
-                selected: entries[i].key == value,
-                label: entries[i].value,
-                excludeSemantics: true,
-                onTap: () => onChanged(entries[i].key),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
+        child: s.clip(
+          Wrap(
+            children: [
+              for (var i = 0; i < entries.length; i++)
+                Semantics(
+                  key: itemKey?.call(entries[i].key),
+                  button: true,
+                  selected: entries[i].key == value,
+                  label: entries[i].value,
+                  excludeSemantics: true,
                   onTap: () => onChanged(entries[i].key),
-                  child: MouseRegion(
-                    cursor: SystemMouseCursors.click,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 110),
-                      constraints: const BoxConstraints(minHeight: 48),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: SuSpace.s5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: entries[i].key == value ? c.text : c.layer,
-                        border: i == 0
-                            ? null
-                            : Border(left: BorderSide(color: c.borderStrong)),
-                      ),
-                      child: Center(
-                        widthFactor: 1,
-                        heightFactor: 1,
-                        child: Text(
-                          entries[i].value,
-                          style: SuType.body(c).copyWith(
-                            fontSize: 14,
-                            height: 1.2,
-                            color: entries[i].key == value
-                                ? c.background
-                                : c.textSubtle,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => onChanged(entries[i].key),
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 110),
+                        constraints: const BoxConstraints(minHeight: 48),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: SuSpace.s5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: entries[i].key == value ? c.text : c.layer,
+                          border: i == 0
+                              ? null
+                              : Border(left: BorderSide(color: c.borderStrong)),
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          heightFactor: 1,
+                          child: Text(
+                            entries[i].value,
+                            style: SuType.body(c).copyWith(
+                              fontSize: 14,
+                              height: 1.2,
+                              color: entries[i].key == value
+                                  ? c.background
+                                  : c.textSubtle,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -462,6 +497,7 @@ class SuMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
+    final style = SuTheme.styleOf(context);
     return Row(
       children: [
         for (var i = 0; i < segments; i++) ...[
@@ -469,7 +505,10 @@ class SuMeter extends StatelessWidget {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 160),
               height: 8,
-              color: i < filled ? color : c.layerRaised,
+              decoration: BoxDecoration(
+                color: i < filled ? color : c.layerRaised,
+                borderRadius: style.corners(style.checkRadius),
+              ),
             ),
           ),
           if (i < segments - 1) const SizedBox(width: 2),

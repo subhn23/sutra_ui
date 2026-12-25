@@ -90,10 +90,8 @@ class _SuPopoverState extends State<SuPopover> {
                       autofocus: true,
                       child: Container(
                         width: widget.width,
-                        decoration: BoxDecoration(
-                          color: c.layer,
-                          border: Border.all(color: c.borderStrong),
-                        ),
+                        decoration: SuTheme.styleOf(context)
+                            .panel(c, border: c.borderStrong),
                         child: DefaultTextStyle(
                           style: SuType.body(c),
                           child: widget.contentBuilder(ctx, _close),
@@ -225,7 +223,10 @@ class SuTeachingPopover extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: SuType.heading(c)),
+            Text(
+              title,
+              style: SuTheme.styleOf(context).heading(SuType.heading(c)),
+            ),
             const SizedBox(height: SuSpace.s2),
             Text(message, style: SuType.subtle(c)),
             const SizedBox(height: SuSpace.s4),
@@ -244,6 +245,7 @@ Future<T?> _showSuPanel<T>(
   required Alignment alignment,
 }) {
   final colors = SuTheme.of(context);
+  final style = SuTheme.styleOf(context);
   return Navigator.of(context).push<T>(
     RawDialogRoute<T>(
       barrierLabel: 'Dismiss',
@@ -264,6 +266,7 @@ Future<T?> _showSuPanel<T>(
         final size = MediaQuery.sizeOf(ctx);
         return SuTheme(
           colors: colors,
+          style: style,
           child: CallbackShortcuts(
             bindings: {
               const SingleActivator(LogicalKeyboardKey.escape): () =>
@@ -292,7 +295,10 @@ Future<T?> _showSuPanel<T>(
                           : BoxConstraints(maxHeight: size.height * 0.75),
                       decoration: BoxDecoration(
                         color: colors.layer,
-                        border: Border.all(color: colors.borderStrong),
+                        border: Border.all(
+                          color: colors.borderStrong,
+                          width: SuTheme.styleOf(context).line,
+                        ),
                       ),
                       child: SafeArea(
                         child: Column(
@@ -308,7 +314,8 @@ Future<T?> _showSuPanel<T>(
                                     padding: const EdgeInsets.all(SuSpace.s4),
                                     child: Text(
                                       title,
-                                      style: SuType.heading(colors),
+                                      style: SuTheme.styleOf(context)
+                                          .heading(SuType.heading(colors)),
                                     ),
                                   ),
                                 ),

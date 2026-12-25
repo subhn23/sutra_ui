@@ -1,0 +1,25 @@
+/* Retro: soft-brutalist, after VisiLearn. Colours are in tokens.css; this file
+   sets shape, depth and type. light-dark() follows the theme's color-scheme. */
+[data-style='retro'] {
+  --su-line: 2px;
+  --su-radius: 12px;
+  --su-radius-control: 8px;
+  --su-radius-check: 4px;
+  --su-radius-radio: 50%;
+  --su-frame: var(--su-border-strong);
+  --su-field-border: 2px solid var(--su-border-strong);
+
+  --su-shadow-color: light-dark(#5C5249, #12100E);
+  --su-shadow: 4px 4px 0 var(--su-shadow-color);
+  --su-shadow-control: 2px 2px 0 var(--su-shadow-color);
+  --su-shadow-lift: 3px 3px 0 var(--su-shadow-color);
+  --su-shadow-press: 0 0 0 var(--su-shadow-color);
+  --su-lift: translate(-1px, -1px);
+  --su-press: translate(2px, 2px);
+
+  --su-primary: light-dark(#E3C27A, #B99A55);
+  --su-on-primary: light-dark(#3F3831, #1F1C18);
+
+  --su-font-control: 'IBM Plex Mono', ui-monospace, monospace;
+  --su-font-heading: 'IBM Plex Mono', ui-monospace, monospace;
+}

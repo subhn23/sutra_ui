@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'accent.dart';
+import 'style.dart';
 
 /// Sutra UI is sharp, flat and bordered: rectangles only, hierarchy through
 /// tonal layers and hairlines, never shadows or rounded corners. The structure
@@ -63,11 +64,18 @@ class SuColors {
   final Color negative;
 
   /// Colours for any accent [seed]. Contrast-safe in both themes.
-  factory SuColors.forAccent(Color seed, Brightness brightness) =>
+  ///
+  /// [base] is the palette the accent is applied to; it defaults to the sharp
+  /// one for [brightness].
+  factory SuColors.forAccent(
+    Color seed,
+    Brightness brightness, {
+    SuColors? base,
+  }) =>
       // The default accent keeps its hand-tuned values.
-      seed == const Color(0xFF0F62FE)
+      base == null && seed == const Color(0xFF0F62FE)
       ? (brightness == Brightness.dark ? dark : light)
-      : resolveAccent(seed, brightness);
+      : resolveAccent(seed, brightness, base: base);
 
   SuColors copyWithAccent({
     required Color accent,
@@ -164,6 +172,45 @@ class SuColors {
     notice: Color(0xFFF1C21B),
     negative: Color(0xFFFF8389),
   );
+
+  // The retro design.
+  static const retroLight = SuColors(
+    background: Color(0xFFEFE7D6),
+    layer: Color(0xFFF8F2E5),
+    layerRaised: Color(0xFFE8DFCB),
+    border: Color(0xFFC9BDA3),
+    borderStrong: Color(0xFF5C5249),
+    text: Color(0xFF4A4239),
+    textSubtle: Color(0xFF635A4F),
+    accent: Color(0xFF7A5A14),
+    onAccent: Color(0xFFF8F2E5),
+    accentText: Color(0xFF6B4E0F),
+    focus: Color(0xFF5C5249),
+    secondary: Color(0xFFE8DFCB),
+    onSecondary: Color(0xFF4A4239),
+    positive: Color(0xFF3F6B4D),
+    notice: Color(0xFF7A5A14),
+    negative: Color(0xFF9C4438),
+  );
+
+  static const retroDark = SuColors(
+    background: Color(0xFF25221E),
+    layer: Color(0xFF2F2B26),
+    layerRaised: Color(0xFF3A352F),
+    border: Color(0xFF4A443B),
+    borderStrong: Color(0xFF8A8071),
+    text: Color(0xFFE0D6C4),
+    textSubtle: Color(0xFFB9AF9F),
+    accent: Color(0xFFC9A95F),
+    onAccent: Color(0xFF1F1C18),
+    accentText: Color(0xFFD9BC76),
+    focus: Color(0xFFE0D6C4),
+    secondary: Color(0xFF3A352F),
+    onSecondary: Color(0xFFE0D6C4),
+    positive: Color(0xFF8FC09B),
+    notice: Color(0xFFD9B066),
+    negative: Color(0xFFE59585),
+  );
 }
 
 /// Type scale. Fonts ship inside this package (IBM Plex Sans and IBM Plex
@@ -225,9 +272,19 @@ abstract final class SuRadius {
 }
 
 class SuTheme extends InheritedWidget {
-  const SuTheme({super.key, required this.colors, required super.child});
+  const SuTheme({
+    super.key,
+    required this.colors,
+    this.style = SuStyle.sharp,
+    required super.child,
+  });
 
   final SuColors colors;
+  final SuStyle style;
+
+  static SuStyle styleOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SuTheme>()?.style ??
+      SuStyle.sharp;
 
   static SuColors of(BuildContext context) {
     final t = context.dependOnInheritedWidgetOfExactType<SuTheme>();
@@ -236,5 +293,6 @@ class SuTheme extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(SuTheme old) => colors != old.colors;
+  bool updateShouldNotify(SuTheme old) =>
+      colors != old.colors || style != old.style;
 }

@@ -81,7 +81,7 @@ class _SuPressableState extends State<SuPressable> {
           onTap: widget.onPressed,
           child: Container(
             foregroundDecoration: _focus
-                ? BoxDecoration(border: Border.all(color: c.focus, width: 2))
+                ? SuTheme.styleOf(context).outline(c.focus)
                 : null,
             child: ConstrainedBox(
               constraints: BoxConstraints(

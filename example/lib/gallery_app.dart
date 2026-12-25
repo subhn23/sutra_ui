@@ -37,17 +37,24 @@ class _GalleryAppState extends State<GalleryApp> {
   };
 
   SuAccentChoice _accent = SuAccentChoice.preset(SuAccents.cobalt);
+  SuStyle _style = SuStyle.sharp;
 
   @override
   Widget build(BuildContext context) => SuApp(
     title: 'Sutra UI Gallery',
     brightness: _brightness,
-    accent: _accent.seed,
+    style: _style,
+    // Cobalt is the sharp design's own; other designs keep theirs until another
+    // accent is picked.
+    accent: _style != SuStyle.sharp && _accent.seed == SuAccents.cobalt.seed
+        ? null
+        : _accent.seed,
     home: GalleryShell(
       choice: _choice,
       onChoice: (c) => setState(() => _choice = c),
       accent: _accent,
       onAccent: (a) => setState(() => _accent = a),
+      onStyle: (s) => setState(() => _style = s),
     ),
   );
 }
@@ -71,8 +78,10 @@ class GalleryShell extends StatefulWidget {
     required this.onChoice,
     required this.accent,
     required this.onAccent,
+    required this.onStyle,
   });
 
+  final ValueChanged<SuStyle> onStyle;
   final ThemeChoice choice;
   final ValueChanged<ThemeChoice> onChoice;
   final SuAccentChoice accent;
@@ -114,7 +123,11 @@ class _GalleryShellState extends State<GalleryShell> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _TopBar(choice: widget.choice, onChoice: widget.onChoice),
+          _TopBar(
+            choice: widget.choice,
+            onChoice: widget.onChoice,
+            onStyle: widget.onStyle,
+          ),
           Expanded(
             child: KeyedSubtree(key: ValueKey(_index), child: _page()),
           ),
@@ -125,7 +138,13 @@ class _GalleryShellState extends State<GalleryShell> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.choice, required this.onChoice});
+  const _TopBar({
+    required this.choice,
+    required this.onChoice,
+    required this.onStyle,
+  });
+
+  final ValueChanged<SuStyle> onStyle;
 
   final ThemeChoice choice;
   final ValueChanged<ThemeChoice> onChoice;
@@ -153,6 +172,12 @@ class _TopBar extends StatelessWidget {
             'Window: ${size.name} · $width px',
             key: const Key('window-size'),
             style: SuType.code(c),
+          ),
+          SuSegmented<SuStyle>(
+            options: {for (final s in SuStyle.all) s: s.name},
+            value: SuTheme.styleOf(context),
+            itemKey: (s) => Key('style-${s.id}'),
+            onChanged: onStyle,
           ),
           SuSegmented<ThemeChoice>(
             options: const {

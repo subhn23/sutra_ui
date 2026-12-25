@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'style.dart';
 import 'tokens.dart';
 
 /// App root without Material: `WidgetsApp` + our theme.
@@ -9,6 +10,7 @@ class SuApp extends StatelessWidget {
     required this.home,
     this.brightness,
     this.accent,
+    this.style = SuStyle.sharp,
     this.title = '',
   });
 
@@ -18,7 +20,10 @@ class SuApp extends StatelessWidget {
   /// Force a brightness; defaults to the platform setting.
   final Brightness? brightness;
 
-  /// Seed for the accent colour. Null uses the default cobalt.
+  /// The design to draw with.
+  final SuStyle style;
+
+  /// Seed for the accent colour. Null keeps the design's own.
   final Color? accent;
 
   @override
@@ -27,11 +32,17 @@ class SuApp extends StatelessWidget {
         brightness ??
         MediaQuery.maybePlatformBrightnessOf(context) ??
         WidgetsBinding.instance.platformDispatcher.platformBrightness;
-    final colors = accent != null
-        ? SuColors.forAccent(accent!, b)
-        : (b == Brightness.dark ? SuColors.dark : SuColors.light);
+    final palette = b == Brightness.dark ? style.dark : style.light;
+    final colors = accent == null
+        ? palette
+        : SuColors.forAccent(
+            accent!,
+            b,
+            base: style == SuStyle.sharp ? null : palette,
+          );
     return SuTheme(
       colors: colors,
+      style: style,
       child: WidgetsApp(
         title: title,
         color: colors.accent,

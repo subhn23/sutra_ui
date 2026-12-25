@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import 'style.dart';
 import 'tokens.dart';
 
 const _clear = Color(0x00000000);
@@ -116,13 +117,9 @@ class _SuTextFieldState extends State<SuTextField> {
           Container(
             constraints: const BoxConstraints(minHeight: 48),
             padding: const EdgeInsets.only(left: SuSpace.s4),
-            decoration: BoxDecoration(
-              color: widget.enabled ? c.layerRaised : c.background,
-              border: Border(bottom: BorderSide(color: c.borderStrong)),
-            ),
-            foregroundDecoration: BoxDecoration(
-              border: Border.all(color: outline, width: 2),
-            ),
+            decoration: SuTheme.styleOf(context)
+                .field(c, widget.enabled ? c.layerRaised : c.background),
+            foregroundDecoration: SuTheme.styleOf(context).outline(outline),
             child: Row(
               children: [
                 Expanded(
@@ -233,6 +230,7 @@ class SuCheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
+    final s = SuTheme.styleOf(context);
     final enabled = onChanged != null;
     void toggle() => onChanged?.call(!value);
     return _Choice(
@@ -250,9 +248,10 @@ class SuCheckbox extends StatelessWidget {
                 color: value ? c.accent : c.borderStrong,
                 width: 2,
               ),
+              borderRadius: s.corners(s.checkRadius),
             ),
             foregroundDecoration: focused
-                ? BoxDecoration(border: Border.all(color: c.focus, width: 2))
+                ? s.outline(c.focus, s.checkRadius)
                 : null,
             child: value
                 ? Icon(
@@ -361,6 +360,7 @@ class SuRadioGroup<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
+    final s = SuTheme.styleOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -387,18 +387,20 @@ class SuRadioGroup<T> extends StatelessWidget {
                         color: e.key == value ? c.accent : c.borderStrong,
                         width: 2,
                       ),
+                      borderRadius: s.corners(s.radioRadius),
                     ),
                     foregroundDecoration: focused
-                        ? BoxDecoration(
-                            border: Border.all(color: c.focus, width: 2),
-                          )
+                        ? s.outline(c.focus, s.radioRadius)
                         : null,
                     child: e.key == value
                         ? Container(
                             key: const Key('su-radio-mark'),
                             width: 10,
                             height: 10,
-                            color: c.accent,
+                            decoration: BoxDecoration(
+                              color: c.accent,
+                              borderRadius: s.corners(s.radioRadius),
+                            ),
                           )
                         : null,
                   ),
@@ -455,6 +457,7 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
   @override
   Widget build(BuildContext context) {
     final c = SuTheme.of(context);
+    final s = SuTheme.styleOf(context);
     final selected = widget.value == null ? null : widget.options[widget.value];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -471,7 +474,8 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
               link: _link,
               child: OverlayPortal(
                 controller: _portal,
-                overlayChildBuilder: (_) => SuTheme(colors: c, child: _menu(c)),
+                overlayChildBuilder: (_) =>
+                    SuTheme(colors: c, style: s, child: _menu(c, s)),
                 child: Semantics(
                   button: true,
                   expanded: _open,
@@ -497,17 +501,8 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
                         padding: const EdgeInsets.symmetric(
                           horizontal: SuSpace.s4,
                         ),
-                        decoration: BoxDecoration(
-                          color: c.layerRaised,
-                          border: Border(
-                            bottom: BorderSide(color: c.borderStrong),
-                          ),
-                        ),
-                        foregroundDecoration: _open
-                            ? BoxDecoration(
-                                border: Border.all(color: c.focus, width: 2),
-                              )
-                            : null,
+                        decoration: s.field(c, c.layerRaised),
+                        foregroundDecoration: _open ? s.outline(c.focus) : null,
                         child: Row(
                           children: [
                             Expanded(
@@ -543,7 +538,7 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
     );
   }
 
-  Widget _menu(SuColors c) => Stack(
+  Widget _menu(SuColors c, SuStyle s) => Stack(
     children: [
       Positioned.fill(
         child: GestureDetector(
@@ -561,24 +556,24 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
           child: SizedBox(
             width: _width,
             child: Container(
-              decoration: BoxDecoration(
-                color: c.layer,
-                border: Border.all(color: c.borderStrong),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final e in widget.options.entries)
-                    _MenuRow(
-                      label: e.value,
-                      selected: e.key == widget.value,
-                      onTap: () {
-                        widget.onChanged(e.key);
-                        _close();
-                      },
-                    ),
-                ],
+              decoration: s.panel(c, border: c.borderStrong),
+              child: s.clip(
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final e in widget.options.entries)
+                      _MenuRow(
+                        label: e.value,
+                        selected: e.key == widget.value,
+                        onTap: () {
+                          widget.onChanged(e.key);
+                          _close();
+                        },
+                      ),
+                  ],
+                ),
+                s.radius,
               ),
             ),
           ),
@@ -700,9 +695,13 @@ class _SuIconButtonState extends State<SuIconButton> {
             width: 48,
             height: 48,
             alignment: Alignment.center,
-            color: _hover && enabled ? c.layerRaised : null,
+            decoration: BoxDecoration(
+              color: _hover && enabled ? c.layerRaised : null,
+              borderRadius: SuTheme.styleOf(context)
+                  .corners(SuTheme.styleOf(context).controlRadius),
+            ),
             foregroundDecoration: _focus
-                ? BoxDecoration(border: Border.all(color: c.focus, width: 2))
+                ? SuTheme.styleOf(context).outline(c.focus)
                 : null,
             child: Icon(
               widget.icon,

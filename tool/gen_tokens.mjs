@@ -10,30 +10,38 @@ function theme(name) {
   const block = dart.match(new RegExp(`static const ${name} = SuColors\\(([\\s\\S]*?)\\n  \\);`))[1];
   return [...block.matchAll(/(\w+): Color\(0xFF([0-9A-F]{6})\)/g)].map((m) => [m[1], `#${m[2]}`]);
 }
-const light = theme('light');
-const dark = theme('dark');
-if (light.length !== 16 || dark.length !== 16) throw new Error('expected 16 colours per theme');
+// Each design is a pair of palettes. `sharp` is the default.
+const designs = { sharp: ['light', 'dark'], retro: ['retroLight', 'retroDark'] };
+const palettes = Object.fromEntries(Object.entries(designs).map(([name, pair]) => [name, pair.map(theme)]));
+if (Object.values(palettes).flat().some((t) => t.length !== 16)) throw new Error('expected 16 colours per theme');
+const [light, dark] = palettes.sharp;
 
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 const vars = (t) => t.map(([k, v]) => `  --su-${kebab(k)}: ${v};`).join('\n');
 const header = 'Generated from lib/src/tokens.dart by tool/gen_tokens.mjs. Do not edit.';
 
-const css = `/* ${header} */
-:root, [data-theme='light'] {
-${vars(light)}
+function block(name, [l, d]) {
+  const base = name === 'sharp';
+  const sel = base ? '' : `[data-style='${name}']`;
+  return `${base ? ":root, [data-theme='light']" : sel} {
+${vars(l)}
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-${vars(dark)}
+  ${base ? ':root' : sel}:not([data-theme='light']) {
+${vars(d)}
     color-scheme: dark;
   }
 }
-[data-theme='dark'] {
-${vars(dark)}
+${sel}[data-theme='dark'] {
+${vars(d)}
   color-scheme: dark;
 }
 `;
+}
+
+const css = `/* ${header} */
+${Object.entries(palettes).map(([n, p]) => block(n, p)).join('')}`;
 
 const pascal = (s) => s[0].toUpperCase() + s.slice(1);
 const goTheme = (t) => t.map(([k, v]) => `\t${pascal(k)}: lipgloss.Color("${v}"),`).join('\n');
