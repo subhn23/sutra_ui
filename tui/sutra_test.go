@@ -258,6 +258,40 @@ func TestEveryComponentIsSquareAndFits(t *testing.T) {
 	}
 }
 
+func TestRetroFitsAndRoundsBoxes(t *testing.T) {
+	const width = 40
+	for name, w := range catalogue() {
+		for _, dark := range []bool{false, true} {
+			v := w.View(Context{P: Retro.Palette(dark), Design: Retro, Width: width, Focused: true})
+			if v == "" {
+				t.Errorf("%s: empty", name)
+			}
+			for _, line := range strings.Split(v, "\n") {
+				if n := lipgloss.Width(line); n > width {
+					t.Errorf("%s: line is %d wide: %q", name, n, plain(line))
+				}
+			}
+		}
+	}
+}
+
+func TestRetroBoxes(t *testing.T) {
+	c := Context{P: Retro.Light, Design: Retro, Width: 20}
+	rest := plain(Card{Body: "hi"}.View(c))
+	equal(t, rest, "╭─────────────────╮ \n│ hi              │▌\n╰─────────────────╯▌\n ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀")
+
+	// Focus must still show without colour.
+	c.Focused = true
+	if v := plain(box(c, "hi")); !strings.Contains(v, "┏") {
+		t.Errorf("focused box is not heavy: %q", v)
+	}
+	// A custom palette keeps its own accent for the primary action.
+	fill, _ := Retro.primary(Light)
+	if fill != Light.Accent {
+		t.Error("custom palette lost its accent")
+	}
+}
+
 // Selection must survive the loss of colour and text attributes.
 func TestSelectionIsVisibleWithoutColour(t *testing.T) {
 	opts := []string{"a", "b"}

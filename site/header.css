@@ -37,3 +37,10 @@ body { margin: 0; }
   /* The repository link moves up beside the brand. */
   .bar .repo { position: absolute; top: 8px; inset-inline-end: 16px; }
 }
+
+.foot { margin-top: 48px; background: var(--su-layer); border-top: var(--su-line, 1px) solid var(--su-frame, var(--su-border)); font-size: .875rem; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; max-width: 1080px; margin: 0 auto; padding: 16px 24px; }
+.foot-in span { display: flex; align-items: center; min-height: 32px; gap: .3em; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.foot nav a { display: flex; align-items: center; gap: 6px; min-height: 32px; }
+.foot a { color: var(--su-accent-text); }

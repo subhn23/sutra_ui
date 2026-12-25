@@ -16,6 +16,7 @@ import pathlib, re
 page = pathlib.Path('webcomponents/demo.html').read_text()
 page, menus = re.subn(r'<nav .*?</nav>', '<header class="bar"></header>', page, flags=re.S)
 assert menus == 1, 'demo.html no longer has one <nav>'
+page = page.replace('</body>', '  <footer class="foot"></footer>\\n</body>')
 page = page.replace('</head>', '  <link rel="stylesheet" href="header.css">\n</head>')
 page = page.replace("import './src/index.js';", "import './src/index.js';\n    import './header.js';")
 pathlib.Path('_site/components.html').write_text(page)

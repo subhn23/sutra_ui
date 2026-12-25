@@ -2,6 +2,13 @@
 
 The same design language as the Flutter and web editions, on a character grid.
 
+## Designs
+Set `Context.Design` and take the palette from it:
+`Context{Design: sutra.Retro, P: sutra.Retro.Palette(dark)}`. The rules below
+describe `Sharp`. `Retro` differs in three ways: resting boxes have round
+corners (`╭╮╰╯`), boxes cast a hard shadow (`▌▀`) and the primary button is
+mustard. Selection, focus and keys are the same in both.
+
 ## Shape
 * Square borders only: `lipgloss.NormalBorder()`. Never the rounded set (`╭╮╰╯`).
 * The focused box uses `ThickBorder()` in the focus colour.
@@ -15,7 +22,7 @@ The same design language as the Flutter and web editions, on a character grid.
   `NO_COLOR` set, in a monochrome terminal or through a screen reader.
 
 ## Colour
-* Use `Light` and `Dark` from `tokens.go`, which is generated from the Flutter
+* Use a design's palettes from `tokens.go`, which is generated from the Flutter
   tokens. Do not hard-code colours.
 * Ask for the terminal background (`tea.RequestBackgroundColor`) and pick the
   matching palette.

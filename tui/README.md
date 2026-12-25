@@ -4,7 +4,7 @@ Components for [Bubble Tea v2](https://charm.land/bubbletea). Read
 [GUIDELINES.md](GUIDELINES.md) before building a screen.
 
 ```bash
-go run ./cmd/demo
+go run ./cmd/demo          # add -retro, or switch with Ctrl+K
 go test ./...
 ```
 

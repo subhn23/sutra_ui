@@ -14,3 +14,7 @@ su-card > * + * { display: block; margin-top: 16px; }
 su-card > .row { display: flex; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; font-size: .8125rem; background: var(--su-layer-raised); border-radius: var(--su-radius-control, 0); }
 code { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.prose { max-width: 760px; }
+.prose h1 { margin-bottom: 8px; }
+.prose h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+.updated { color: var(--su-text-subtle); font-size: .875rem; }
