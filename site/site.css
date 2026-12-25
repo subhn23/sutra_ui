@@ -3,6 +3,7 @@ a { color: var(--su-accent-text); }
 h1, h2, h3 { font-family: var(--su-font-heading, inherit); }
 h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 300; line-height: 1.15; margin: 0 0 16px; }
 h2 { font-weight: 400; margin: 0 0 16px; }
+h2 .icon, h3 .icon { margin-inline-end: 6px; color: var(--su-accent-text); }
 h3 { margin: 0; font-size: 1.125rem; }
 main { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
 section { padding-top: 48px; }

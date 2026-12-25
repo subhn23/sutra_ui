@@ -19,7 +19,7 @@
     </section>
 
     <section aria-labelledby="try">
-      <h2 id="try">Try it</h2>
+      <h2 id="try"><span data-icon="play"></span> Try it</h2>
       <div class="grid">
         <su-card>
           <su-text-field label="Name" helper="As it should appear" name="name"></su-text-field>
@@ -42,24 +42,24 @@
     </section>
 
     <section aria-labelledby="start">
-      <h2 id="start">Get started</h2>
+      <h2 id="start"><span data-icon="download"></span> Get started</h2>
       <div class="grid">
         <su-card>
-          <h3>Flutter</h3>
+          <h3><span data-icon="phone"></span> Flutter</h3>
           <pre tabindex="0"><code>dependencies:
   sutra_ui:
     git: https://github.com/subhn23/sutra_ui.git</code></pre>
           <pre tabindex="0"><code>SuApp(style: SuStyle.retro, home: ...)</code></pre>
         </su-card>
         <su-card>
-          <h3>Web components</h3>
+          <h3><span data-icon="blocks"></span> Web components</h3>
           <p>Copy <code>webcomponents/src</code> and <code>webcomponents/fonts</code> into your project. No build step.</p>
           <pre tabindex="0"><code>&lt;html data-style="retro"&gt;
 &lt;link rel="stylesheet" href="src/sutra.css"&gt;
 &lt;script type="module" src="src/index.js"&gt;&lt;/script&gt;</code></pre>
         </su-card>
         <su-card>
-          <h3>Terminal (Go)</h3>
+          <h3><span data-icon="terminal"></span> Terminal (Go)</h3>
           <pre tabindex="0"><code>go get github.com/subhn23/sutra_ui/tui</code></pre>
           <p>Built on Bubble Tea. It has the sharp design only.</p>
         </su-card>
@@ -67,7 +67,7 @@
     </section>
 
     <section aria-labelledby="about">
-      <h2 id="about">About</h2>
+      <h2 id="about"><span data-icon="info"></span> About</h2>
       <p>Sutra UI is an open-source component library built directly on Flutter's widgets layer, with no Material or Cupertino dependency, and carried over to plain HTML custom elements and terminal apps.</p>
       <ul>
         <li><strong>Sharp</strong> is the default: square, flat and bordered, following the structure of IBM's Carbon design system.</li>
@@ -82,6 +82,7 @@
   <script type="module">
     import './src/index.js';
     import './header.js';
+    import './icons.js';
   </script>
 </body>
 </html>
