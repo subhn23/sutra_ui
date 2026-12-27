@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -440,10 +442,40 @@ class SuDropdown<T> extends StatefulWidget {
 class _SuDropdownState<T> extends State<SuDropdown<T>> {
   final _portal = OverlayPortalController();
   final _link = LayerLink();
+
+  /// The box itself: the widget as a whole may be taller, with its label or
+  /// in a column that fills its parent.
+  final _box = GlobalKey();
   double _width = 0;
   bool _open = false;
 
+  /// Where the list goes, and how tall it may be before it scrolls.
+  bool _above = false;
+  double _maxHeight = _tallest;
+
+  static const _tallest = 320.0;
+
+  /// Opens downwards while the list fits or there is more room there than
+  /// above, keeping clear of the screen's edges and the keyboard.
+  void _place() {
+    final field = _box.currentContext!.findRenderObject()! as RenderBox;
+    final overlay =
+        Overlay.of(context).context.findRenderObject()! as RenderBox;
+    final top = field.localToGlobal(Offset.zero, ancestor: overlay).dy;
+    final bottom = top + field.size.height;
+    final media = MediaQuery.of(context);
+    final below =
+        overlay.size.height -
+        bottom -
+        math.max(media.viewPadding.bottom, media.viewInsets.bottom) -
+        SuSpace.s2;
+    final above = top - media.viewPadding.top - SuSpace.s2;
+    _above = below < _tallest && above > below;
+    _maxHeight = math.max(48, math.min(_tallest, _above ? above : below));
+  }
+
   void _toggle() {
+    if (!_open) _place();
     setState(() => _open = !_open);
     _open ? _portal.show() : _portal.hide();
   }
@@ -497,6 +529,7 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
                       behavior: HitTestBehavior.opaque,
                       onTap: _toggle,
                       child: Container(
+                        key: _box,
                         height: 48,
                         padding: const EdgeInsets.symmetric(
                           horizontal: SuSpace.s4,
@@ -549,29 +582,32 @@ class _SuDropdownState<T> extends State<SuDropdown<T>> {
       ),
       CompositedTransformFollower(
         link: _link,
-        targetAnchor: Alignment.bottomLeft,
-        followerAnchor: Alignment.topLeft,
+        targetAnchor: _above ? Alignment.topLeft : Alignment.bottomLeft,
+        followerAnchor: _above ? Alignment.bottomLeft : Alignment.topLeft,
         child: Align(
-          alignment: Alignment.topLeft,
+          alignment: _above ? Alignment.bottomLeft : Alignment.topLeft,
           child: SizedBox(
             width: _width,
             child: Container(
+              constraints: BoxConstraints(maxHeight: _maxHeight),
               decoration: s.panel(c, border: c.borderStrong),
               child: s.clip(
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final e in widget.options.entries)
-                      _MenuRow(
-                        label: e.value,
-                        selected: e.key == widget.value,
-                        onTap: () {
-                          widget.onChanged(e.key);
-                          _close();
-                        },
-                      ),
-                  ],
+                SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final e in widget.options.entries)
+                        _MenuRow(
+                          label: e.value,
+                          selected: e.key == widget.value,
+                          onTap: () {
+                            widget.onChanged(e.key);
+                            _close();
+                          },
+                        ),
+                    ],
+                  ),
                 ),
                 s.radius,
               ),
@@ -600,6 +636,19 @@ class _MenuRow extends StatefulWidget {
 
 class _MenuRowState extends State<_MenuRow> {
   bool _hover = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // A long list opens at the choice already made. Only the list moves, not
+    // the page under it.
+    if (!widget.selected) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.maybeOf(context)?.position
+          .ensureVisible(context.findRenderObject()!, alignment: 0.5);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
