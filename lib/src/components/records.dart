@@ -114,6 +114,7 @@ class SuRecord {
     this.trailing,
     this.tone = SuRecordTone.normal,
     this.onTap,
+    this.icon,
   });
 
   final String title;
@@ -121,6 +122,9 @@ class SuRecord {
   final String? trailing;
   final SuRecordTone tone;
   final VoidCallback? onTap;
+
+  /// Drawn before the title. Decorative: the text must say what it is.
+  final IconData? icon;
 }
 
 /// Records drawn as the design lists them: cards, ruled lines or dotted lines.
@@ -159,6 +163,10 @@ class SuRecordList extends StatelessWidget {
       padding: const EdgeInsets.all(SuSpace.s3),
       child: Row(
         children: [
+          if (r.icon case final icon?) ...[
+            ExcludeSemantics(child: Icon(icon, size: 24, color: c.accentText)),
+            const SizedBox(width: SuSpace.s3),
+          ],
           Expanded(
             flex: 3,
             child: Column(
