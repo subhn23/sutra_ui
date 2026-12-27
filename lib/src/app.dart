@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'scheme.dart';
 import 'style.dart';
 import 'tokens.dart';
 
@@ -12,6 +13,7 @@ class SuApp extends StatelessWidget {
     this.accent,
     this.style = SuStyle.sharp,
     this.title = '',
+    this.scheme,
   });
 
   final Widget home;
@@ -26,6 +28,9 @@ class SuApp extends StatelessWidget {
   /// Seed for the accent colour. Null keeps the design's own.
   final Color? accent;
 
+  /// A whole colour combination. Takes precedence over [accent].
+  final SuScheme? scheme;
+
   @override
   Widget build(BuildContext context) {
     final b =
@@ -33,7 +38,9 @@ class SuApp extends StatelessWidget {
         MediaQuery.maybePlatformBrightnessOf(context) ??
         WidgetsBinding.instance.platformDispatcher.platformBrightness;
     final palette = b == Brightness.dark ? style.dark : style.light;
-    final colors = accent == null
+    final colors = scheme != null
+        ? scheme!.colors(b, base: palette)
+        : accent == null
         ? palette
         : SuColors.forAccent(
             accent!,

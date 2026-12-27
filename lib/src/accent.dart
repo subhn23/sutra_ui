@@ -155,7 +155,9 @@ SuColors resolveAccent(Color seed, Brightness brightness, {SuColors? base}) {
     focus = const Color(0xFFFFFFFF);
   } else {
     fill = _atMostLuminance(seed, 0.17);
-    text = _atMostLuminance(fill, 0.13);
+    // Mid-tone backgrounds need darker accent text than near-white ones.
+    final onPage = (base.background.computeLuminance() + 0.05) / 4.55 - 0.05;
+    text = _atMostLuminance(fill, math.min(0.13, onPage));
     focus = fill;
   }
   return base.copyWithAccent(

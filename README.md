@@ -33,6 +33,10 @@ From the gallery app in [`example/`](example/).
 |---|---|---|---|---|
 | `sharp` (default) | square, flat, bordered | `SuApp(...)` | nothing to set | nothing to set |
 | `retro` | paper surfaces, rounded corners, thick outlines, hard shadows | `SuApp(style: SuStyle.retro, ...)` | `<html data-style="retro">` | `Context{Design: sutra.Retro, P: sutra.Retro.Palette(dark)}` |
+| `khata` | paper ledger: ruled rows and a margin line | `SuApp(style: SuStyle.khata, ...)` | not yet | not yet |
+| `angan` | calm sage and terracotta, soft cards | `SuApp(style: SuStyle.angan, ...)` | not yet | not yet |
+| `chhaap` | indigo and madder block print, dotted rules | `SuApp(style: SuStyle.chhaap, ...)` | not yet | not yet |
+| `ank` | flat olive blocks and big figures | `SuApp(style: SuStyle.ank, ...)` | not yet | not yet |
 
 A terminal cannot choose fonts, so `retro` there is colour, corners and shadow.
 
@@ -47,6 +51,21 @@ To add a design:
 
 In your own widgets, `SuTheme.styleOf(context)` gives the current design, for
 example `style.panel(colors)` for a card-like box.
+
+## Colour schemes
+
+`SuScheme` builds a light and dark palette from seed colours, using Google's
+`material_color_utilities`. `SuSchemePicker` offers the ready-made
+`SuSchemes.all`:
+
+```dart
+SuSchemePicker(value: scheme, onChanged: (s) => setState(() => scheme = s))
+// then
+SuApp(style: SuStyle.khata, scheme: scheme, home: ...)
+```
+
+Records and headline numbers: `SuScreenTitle`, `SuFigureCard`, `SuRecordList`.
+Sources and font candidates: [docs/design-references.md](docs/design-references.md).
 
 ## Design language
 This describes `sharp`.

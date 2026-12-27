@@ -2,6 +2,12 @@ import 'package:flutter/widgets.dart';
 
 import 'tokens.dart';
 
+/// How a list of records is laid out.
+enum SuRowStyle { cards, ruled, dotted }
+
+/// Decoration that goes beyond shape and colour.
+enum SuOrnament { none, ledger, print }
+
 /// A design: the palettes, shape, depth and type that widgets are drawn with.
 /// Pick one with `SuApp(style: ...)`. To add a design, declare another constant
 /// and list it in [all].
@@ -28,6 +34,9 @@ class SuStyle {
     this.onPrimaryDark,
     this.controlFont,
     this.headingFont,
+    this.rows = SuRowStyle.cards,
+    this.ornament = SuOrnament.none,
+    this.figureSize = 32,
   });
 
   final String id;
@@ -62,6 +71,12 @@ class SuStyle {
   final String? controlFont;
   final String? headingFont;
 
+  final SuRowStyle rows;
+  final SuOrnament ornament;
+
+  /// Size of the headline number of a figure card.
+  final double figureSize;
+
   /// Sharp, flat and bordered. The default.
   static const sharp = SuStyle(
     id: 'sharp',
@@ -94,7 +109,62 @@ class SuStyle {
     headingFont: SuType.mono,
   );
 
-  static const all = [sharp, retro];
+  /// A paper ledger: ruled rows and a margin line.
+  static const khata = SuStyle(
+    id: 'khata',
+    name: 'Khata',
+    light: SuColors.khataLight,
+    dark: SuColors.khataDark,
+    radius: 2,
+    controlRadius: 2,
+    checkRadius: 2,
+    radioRadius: 10,
+    rows: SuRowStyle.ruled,
+    ornament: SuOrnament.ledger,
+  );
+
+  /// A calm courtyard: soft cards and generous corners.
+  static const angan = SuStyle(
+    id: 'angan',
+    name: 'Angan',
+    light: SuColors.anganLight,
+    dark: SuColors.anganDark,
+    radius: 16,
+    controlRadius: 14,
+    checkRadius: 4,
+    radioRadius: 10,
+  );
+
+  /// Block print: a printed border and dotted rules.
+  static const chhaap = SuStyle(
+    id: 'chhaap',
+    name: 'Chhaap',
+    light: SuColors.chhaapLight,
+    dark: SuColors.chhaapDark,
+    line: 1.5,
+    radius: 4,
+    controlRadius: 4,
+    checkRadius: 2,
+    radioRadius: 10,
+    rows: SuRowStyle.dotted,
+    ornament: SuOrnament.print,
+  );
+
+  /// Big figures on flat blocks.
+  static const ank = SuStyle(
+    id: 'ank',
+    name: 'Ank',
+    light: SuColors.ankLight,
+    dark: SuColors.ankDark,
+    radius: 6,
+    controlRadius: 6,
+    checkRadius: 2,
+    radioRadius: 10,
+    rows: SuRowStyle.ruled,
+    figureSize: 52,
+  );
+
+  static const all = [sharp, retro, khata, angan, chhaap, ank];
 
   /// The primary fill for [c]. A custom accent replaces the design's own.
   Color primary(SuColors c) =>

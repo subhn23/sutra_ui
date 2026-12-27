@@ -3,6 +3,24 @@ import 'package:sutra_ui/sutra_ui.dart';
 
 /// One example of each component, for the sweeps that apply to all of them.
 Map<String, Widget> catalogue() => {
+  'scheme_picker': SuSchemePicker(value: null, onChanged: (_) {}),
+  'screen_title': const SuScreenTitle(overline: 'Sunday', title: 'Due soon'),
+  'figure_card': const SuFigureCard(
+    label: 'Next 30 days',
+    figure: '₹21,099',
+    caption: '4 items, 1 overdue',
+  ),
+  'record_list': const SuRecordList(
+    records: [
+      SuRecord(
+        title: 'Health insurance',
+        detail: 'Overdue by 3 days',
+        trailing: '₹18,500',
+        tone: SuRecordTone.overdue,
+      ),
+      SuRecord(title: 'Electricity', detail: 'Due 5 Jan'),
+    ],
+  ),
   'link': SuLink(label: 'Documentation', onPressed: () {}),
   'breadcrumb': SuBreadcrumb(
     items: [
