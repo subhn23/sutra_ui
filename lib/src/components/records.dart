@@ -70,13 +70,13 @@ class SuFigureCard extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               figure,
-              style: style
-                  .heading(SuType.title(c))
-                  .copyWith(
-                    fontSize: style.figureSize,
-                    fontWeight: FontWeight.w600,
-                    color: c.onSecondary,
-                  ),
+              style: style.heading(
+                SuType.title(c).copyWith(
+                  fontSize: style.figureSize,
+                  fontWeight: FontWeight.w600,
+                  color: c.onSecondary,
+                ),
+              ),
             ),
           ),
           if (caption != null) Text(caption!, style: small),

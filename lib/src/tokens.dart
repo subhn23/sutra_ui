@@ -25,6 +25,7 @@ class SuColors {
     required this.positive,
     required this.notice,
     required this.negative,
+    this.font,
   });
 
   /// Page background.
@@ -63,6 +64,9 @@ class SuColors {
   final Color notice;
   final Color negative;
 
+  /// Text face of the design that owns this palette. Null is IBM Plex Sans.
+  final String? font;
+
   /// Colours for any accent [seed]. Contrast-safe in both themes.
   ///
   /// [base] is the palette the accent is applied to; it defaults to the sharp
@@ -99,6 +103,7 @@ class SuColors {
     positive: positive,
     notice: notice,
     negative: negative,
+    font: font,
   );
 
   List<Color> get _all => [
@@ -123,10 +128,12 @@ class SuColors {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is SuColors && _listEquals(_all, other._all));
+      (other is SuColors &&
+          font == other.font &&
+          _listEquals(_all, other._all));
 
   @override
-  int get hashCode => Object.hashAll(_all);
+  int get hashCode => Object.hash(font, Object.hashAll(_all));
 
   static bool _listEquals(List<Color> a, List<Color> b) {
     for (var i = 0; i < a.length; i++) {
@@ -228,6 +235,7 @@ class SuColors {
     positive: Color(0xFF2F6B3F),
     notice: Color(0xFF7A5000),
     negative: Color(0xFFA81F1F),
+    font: SuType.eczar,
   );
 
   static const khataDark = SuColors(
@@ -247,6 +255,7 @@ class SuColors {
     positive: Color(0xFF8FCB9B),
     notice: Color(0xFFE3B565),
     negative: Color(0xFFFF9C94),
+    font: SuType.eczar,
   );
 
   static const anganLight = SuColors(
@@ -266,6 +275,7 @@ class SuColors {
     positive: Color(0xFF2F6B45),
     notice: Color(0xFF7A5600),
     negative: Color(0xFFA8321F),
+    font: SuType.dmSans,
   );
 
   static const anganDark = SuColors(
@@ -285,6 +295,7 @@ class SuColors {
     positive: Color(0xFF8FCFA0),
     notice: Color(0xFFE0B860),
     negative: Color(0xFFFF9B8A),
+    font: SuType.dmSans,
   );
 
   static const chhaapLight = SuColors(
@@ -304,6 +315,7 @@ class SuColors {
     positive: Color(0xFF2C6340),
     notice: Color(0xFF754900),
     negative: Color(0xFF9C2A1A),
+    font: SuType.mukta,
   );
 
   static const chhaapDark = SuColors(
@@ -323,6 +335,7 @@ class SuColors {
     positive: Color(0xFF93CDA0),
     notice: Color(0xFFE6B766),
     negative: Color(0xFFFF9F8E),
+    font: SuType.mukta,
   );
 
   static const ankLight = SuColors(
@@ -342,6 +355,7 @@ class SuColors {
     positive: Color(0xFF1F4D2C),
     notice: Color(0xFF5C3D00),
     negative: Color(0xFF7D1600),
+    font: SuType.spaceGrotesk,
   );
 
   static const ankDark = SuColors(
@@ -361,17 +375,23 @@ class SuColors {
     positive: Color(0xFF9BCB8F),
     notice: Color(0xFFE2B95E),
     negative: Color(0xFFFF9C80),
+    font: SuType.spaceGrotesk,
   );
 }
 
-/// Type scale. Fonts ship inside this package (IBM Plex Sans and IBM Plex
-/// Mono, SIL Open Font License).
+/// Type scale. Fonts ship inside this package under the SIL Open Font
+/// License; see assets/fonts/licenses.
 abstract final class SuType {
   static const sans = 'packages/sutra_ui/IBMPlexSans';
   static const mono = 'packages/sutra_ui/IBMPlexMono';
+  static const eczar = 'packages/sutra_ui/Eczar';
+  static const dmSans = 'packages/sutra_ui/DMSans';
+  static const mukta = 'packages/sutra_ui/Mukta';
+  static const rozhaOne = 'packages/sutra_ui/RozhaOne';
+  static const spaceGrotesk = 'packages/sutra_ui/SpaceGrotesk';
 
   static TextStyle body(SuColors c) => TextStyle(
-    fontFamily: sans,
+    fontFamily: c.font ?? sans,
     fontSize: 16,
     height: 1.5,
     fontWeight: FontWeight.w400,

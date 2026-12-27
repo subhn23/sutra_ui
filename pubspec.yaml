@@ -21,6 +21,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  assets:
+    - assets/fonts/licenses/
   fonts:
     - family: IBMPlexSans
       fonts:
@@ -33,3 +35,20 @@ flutter:
           weight: 500
         - asset: assets/fonts/IBMPlexMono-SemiBold.ttf
           weight: 600
+    - family: Eczar
+      fonts:
+        - asset: assets/fonts/Eczar.ttf
+    - family: DMSans
+      fonts:
+        - asset: assets/fonts/DMSans.ttf
+    - family: Mukta
+      fonts:
+        - asset: assets/fonts/Mukta-Regular.ttf
+        - asset: assets/fonts/Mukta-SemiBold.ttf
+          weight: 600
+    - family: RozhaOne
+      fonts:
+        - asset: assets/fonts/RozhaOne-Regular.ttf
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/SpaceGrotesk.ttf

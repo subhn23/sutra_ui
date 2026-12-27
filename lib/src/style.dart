@@ -34,6 +34,7 @@ class SuStyle {
     this.onPrimaryDark,
     this.controlFont,
     this.headingFont,
+    this.headingWeight,
     this.rows = SuRowStyle.cards,
     this.ornament = SuOrnament.none,
     this.figureSize = 32,
@@ -70,6 +71,9 @@ class SuStyle {
 
   final String? controlFont;
   final String? headingFont;
+
+  /// Set for heading faces that come in one weight only.
+  final FontWeight? headingWeight;
 
   final SuRowStyle rows;
   final SuOrnament ornament;
@@ -121,6 +125,7 @@ class SuStyle {
     radioRadius: 10,
     rows: SuRowStyle.ruled,
     ornament: SuOrnament.ledger,
+    headingFont: SuType.eczar,
   );
 
   /// A calm courtyard: soft cards and generous corners.
@@ -133,6 +138,7 @@ class SuStyle {
     controlRadius: 14,
     checkRadius: 4,
     radioRadius: 10,
+    headingFont: SuType.dmSans,
   );
 
   /// Block print: a printed border and dotted rules.
@@ -148,6 +154,8 @@ class SuStyle {
     radioRadius: 10,
     rows: SuRowStyle.dotted,
     ornament: SuOrnament.print,
+    headingFont: SuType.rozhaOne,
+    headingWeight: FontWeight.w400,
   );
 
   /// Big figures on flat blocks.
@@ -162,6 +170,7 @@ class SuStyle {
     radioRadius: 10,
     rows: SuRowStyle.ruled,
     figureSize: 52,
+    headingFont: SuType.spaceGrotesk,
   );
 
   static const all = [sharp, retro, khata, angan, chhaap, ank];
@@ -237,8 +246,9 @@ class SuStyle {
     return shape == null ? child : ClipRRect(borderRadius: shape, child: child);
   }
 
-  TextStyle heading(TextStyle s) =>
-      headingFont == null ? s : s.copyWith(fontFamily: headingFont);
+  TextStyle heading(TextStyle s) => headingFont == null
+      ? s
+      : s.copyWith(fontFamily: headingFont, fontWeight: headingWeight);
 
   TextStyle controlText(TextStyle s) =>
       controlFont == null ? s : s.copyWith(fontFamily: controlFont);

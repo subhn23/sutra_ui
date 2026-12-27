@@ -18,18 +18,17 @@ Mood came from browsing these Pinterest searches. No artwork was copied.
 - [material_color_utilities](https://pub.dev/packages/material_color_utilities):
   the tonal palettes behind `SuScheme`.
 
-## Font candidates (not bundled yet)
-All are in the [Google Fonts repository](https://github.com/google/fonts/tree/main/ofl)
-under the SIL Open Font License. Sizes are for the upright files listed.
+## Fonts
 
-| Use | Font | Scripts | Size |
-|---|---|---|---|
-| Khata headings and text | Eczar (variable) | Latin, Devanagari | 397 KB |
-| Chhaap headings | Rozha One | Latin, Devanagari | 315 KB |
-| Chhaap text | Mukta (Regular, SemiBold) | Latin, Devanagari | 823 KB |
-| Ank | Space Grotesk (variable) | Latin | 133 KB |
-| Angan | DM Sans (variable) | Latin | 234 KB |
-| Odia text | Noto Serif Oriya (variable) | Latin, Odia | 235 KB |
-| Odia text, sans | Anek Odia (variable) | Latin, Odia | 838 KB |
+Bundled from the [Google Fonts repository](https://github.com/google/fonts/tree/main/ofl)
+under the SIL Open Font License; the licence texts are in `assets/fonts/licenses`.
 
-Check that the rupee sign renders in each before adopting it.
+| Design | Headings | Text |
+|---|---|---|
+| Khata | Eczar | Eczar |
+| Angan | DM Sans | DM Sans |
+| Chhaap | Rozha One | Mukta |
+| Ank | Space Grotesk | Space Grotesk |
+
+Eczar, Mukta and Rozha One cover Devanagari. None covers Odia; Noto Serif
+Oriya or Anek Odia would.

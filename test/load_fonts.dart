@@ -20,4 +20,16 @@ Future<void> loadSutraFonts() async {
     'assets/fonts/IBMPlexMono-Medium.ttf',
     'assets/fonts/IBMPlexMono-SemiBold.ttf',
   ]);
+  await load('packages/sutra_ui/Eczar', ['assets/fonts/Eczar.ttf']);
+  await load('packages/sutra_ui/DMSans', ['assets/fonts/DMSans.ttf']);
+  await load('packages/sutra_ui/Mukta', [
+    'assets/fonts/Mukta-Regular.ttf',
+    'assets/fonts/Mukta-SemiBold.ttf',
+  ]);
+  await load('packages/sutra_ui/RozhaOne', [
+    'assets/fonts/RozhaOne-Regular.ttf',
+  ]);
+  await load('packages/sutra_ui/SpaceGrotesk', [
+    'assets/fonts/SpaceGrotesk.ttf',
+  ]);
 }

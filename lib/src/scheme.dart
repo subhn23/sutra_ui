@@ -55,6 +55,7 @@ class SuScheme {
       positive: status(base.positive),
       notice: status(base.notice),
       negative: status(base.negative),
+      font: base.font,
     );
   }
 
